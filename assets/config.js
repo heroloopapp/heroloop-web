@@ -11,13 +11,13 @@ window.HEROLOOP_CONFIG = {
   brand: 'HeroLoop',
 
   /* ---- price ---------------------------------------------------------------
-     Shown everywhere as "$9.99/week" (and "about $1.43 a day" on the pricing
+     Shown everywhere as "$4.99/week" (and "about $1.43 a day" on the pricing
      card). Change it here AND on the Stripe price behind your Payment Link:
      the Stripe price is what customers are actually charged.
      For search engines, index.html also carries the price in its structured
      data block (application/ld+json); this file updates it in the browser,
-     but if you change the price, change "price": "9.99" there too. */
-  price: 9.99,
+     but if you change the price, change "price": "4.99" there too. */
+  price: 4.99,
   currency: '$',
   currencyCode: 'USD',
   period: 'week',          // shown as "/week"
@@ -35,11 +35,11 @@ window.HEROLOOP_CONFIG = {
      downloadUrl : optional. A direct link to HeroLoop.exe for the confirmation
                    page. Leave empty if buyers get the download link in the
                    license email sent after purchase. */
-  checkoutUrl: 'https://buy.stripe.com/bJe6oH53A9iIg1548S5sA00',
+  checkoutUrl: 'https://buy.stripe.com/8x214ndA68eEbKPdJs5sA01',
   manageUrl: 'https://billing.stripe.com/p/login/bJe6oH53A9iIg1548S5sA00',
   downloadUrl: 'https://heroloop.org/download/HeroLoop.zip',
   discordUrl: 'https://discord.gg/EMkGjmuB3',   // community + support server
-  notice: 'New: try HeroLoop free for 3 days, no card needed. Then $9.99/week, cancel anytime.',              // optional banner shown at the top of every page (empty = hidden)
+  notice: 'New lower price: HeroLoop is now $4.99/week. Cancel anytime, 7-day refund.',              // optional banner shown at the top of every page (empty = hidden)
 
   /* ---- who you are (used on the Terms, Privacy and Refund pages) ------------- */
   supportEmail: 'Limozzy1@gmail.com',

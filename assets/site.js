@@ -41,15 +41,15 @@ if(nav){
 
 /* ---------- price formatting (single source: config.js) ---------- */
 var cur = C.currency || '$';
-var price = (typeof C.price === 'number' && C.price > 0) ? C.price : 9.99;
+var price = (typeof C.price === 'number' && C.price > 0) ? C.price : 4.99;
 var period = C.period || 'week';
 function money(n){ return cur + (n % 1 === 0 ? String(n) : n.toFixed(2)); }
 var perDay = money(Math.round(price / (period === 'month' ? 30 : period === 'day' ? 1 : 7) * 100) / 100);
 
-$$('[data-price]').forEach(function(el){ el.textContent = money(price) + '/' + period; });       // $9.99/week
-$$('[data-price-big]').forEach(function(el){ el.textContent = money(price); });                 // $9.99
-$$('[data-price-exact]').forEach(function(el){ el.textContent = cur + price.toFixed(2); });     // $9.99
-$$('[data-price-long]').forEach(function(el){ el.textContent = money(price) + ' per ' + period; }); // $9.99 per week
+$$('[data-price]').forEach(function(el){ el.textContent = money(price) + '/' + period; });       // $4.99/week
+$$('[data-price-big]').forEach(function(el){ el.textContent = money(price); });                 // $4.99
+$$('[data-price-exact]').forEach(function(el){ el.textContent = cur + price.toFixed(2); });     // $4.99
+$$('[data-price-long]').forEach(function(el){ el.textContent = money(price) + ' per ' + period; }); // $4.99 per week
 $$('[data-period]').forEach(function(el){ el.textContent = period; });
 $$('[data-per-day]').forEach(function(el){ el.textContent = perDay; });
 $$('[data-brand]').forEach(function(el){ el.textContent = C.brand || 'HeroLoop'; });
