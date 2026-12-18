@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="tr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="google" content="notranslate">
+<title>HeroLoop Manager</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#000; --panel:#111; --panel-2:#1a1a1a; --chip:#262626; --chip-2:#333;
+  --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.18);
+  --text:#fff; --muted:#a8a8a8; --faint:#7d7d7d; --inv:#fff; --inv-text:#000;
+  --warn:#d9c7a3;
+  --sans:'Inter Tight',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+header{display:flex;align-items:center;gap:12px;height:68px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.mark{width:24px;height:24px;border-radius:7px;background:var(--inv);position:relative;flex:none}
+.mark::after{content:"";position:absolute;inset:7px;border-radius:3px;background:var(--bg)}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
+.brand small{font-weight:600;color:var(--faint);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-left:2px}
+.sp{flex:1}
+h1{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.04em;margin:0 0 4px;line-height:1.05}
+h2{font-size:17px;font-weight:700;letter-spacing:-.01em;margin:0}
+.sub{color:var(--muted);margin:0 0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:0;cursor:pointer;
+  background:var(--inv);color:var(--inv-text);font:650 14px/1 var(--sans);text-decoration:none;white-space:nowrap}
+.btn:hover{opacity:.86}
+.btn.ghost{background:var(--chip);color:var(--text)}
+.btn.ghost:hover{background:var(--chip-2);opacity:1}
+.btn.xs{min-height:30px;padding:0 11px;font-size:12.5px}
+.btn.danger{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2)}
+.btn.armed{background:var(--warn);color:#000;box-shadow:none}
+.btn:disabled{opacity:.4;cursor:default}
+input,select{font:500 14px var(--sans);color:var(--text);background:var(--panel-2);border:1px solid var(--line-2);border-radius:10px;padding:0 12px;min-height:40px;min-width:0}
+input:focus,select:focus,.btn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+/* login */
+.login{max-width:520px;margin:6vh auto 0}
+.login label{display:block;font-weight:600;margin:14px 0 6px}
+.login input[type=password]{width:100%;font-family:var(--mono)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.check{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin:12px 0 18px}
+.note{color:var(--faint);font-size:13px;margin:14px 0 0}
+.err{color:var(--warn);font-size:14px;margin:12px 0 0}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.stat .lab{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+.stat .val{font-size:30px;font-weight:800;letter-spacing:-.04em;margin-top:6px;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat .hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.stat.hero{background:var(--inv);color:var(--inv-text);border-color:transparent}
+.stat.hero .lab,.stat.hero .hint{color:#555}
+/* chart */
+.chart-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.chart-head span{color:var(--muted);font-size:13px}
+.bars{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px;align-items:end;height:120px}
+.bar{background:var(--chip-2);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.bar.has{background:var(--inv)}
+.bar:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--panel-2);border:1px solid var(--line-2);color:var(--text);
+  font-size:12px;padding:4px 8px;border-radius:7px;white-space:nowrap;z-index:2}
+.axis{display:flex;justify-content:space-between;color:var(--faint);font-size:11.5px;margin-top:6px}
+/* table */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 12px}
+.tools input{flex:1 1 220px}
+.seg{display:inline-flex;background:var(--panel-2);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--muted);font:600 13px var(--sans);padding:7px 12px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--inv);color:var(--inv-text)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:980px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);background:var(--panel)}
+tr:last-child td{border-bottom:0}
+td .em{font-weight:600}
+td .meta{color:var(--faint);font-size:12.5px}
+.k{font:500 12.5px var(--mono);color:var(--muted);cursor:pointer;border:0;background:none;padding:0;text-align:left}
+.k:hover{color:var(--text)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:999px;background:var(--chip);white-space:nowrap}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.pill.ACTIVE{background:var(--inv);color:var(--inv-text)} .pill.ACTIVE i{background:#000}
+.pill.SUSPENDED,.pill.BANNED{background:transparent;box-shadow:inset 0 0 0 1px var(--warn);color:var(--warn)} .pill.SUSPENDED i,.pill.BANNED i{background:var(--warn)}
+.sub{font-weight:700;font-size:13px}.sub.active{color:var(--text)}.sub.cancel,.sub.pastdue{color:var(--warn)}.sub.ended,.sub.manual{color:var(--faint)}
+.tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line-2);border-radius:6px;padding:1px 6px;margin-left:6px}
+.acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.empty{padding:36px;text-align:center;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--inv);color:var(--inv-text);font-weight:650;padding:11px 18px;border-radius:999px;z-index:9;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.grid2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.newlic label{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+.newlic input{width:100%}
+.links a{color:var(--muted);font-size:13.5px;text-decoration:none;display:block;padding:6px 0;border-bottom:1px solid var(--line)}
+.links a:last-child{border:0}
+.links a:hover{color:var(--text)}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+/* tabs */
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:-12px 0 26px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;color:var(--muted);font:650 14.5px var(--sans);padding:10px 14px 12px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--text);border-bottom-color:var(--text)}
+.tabs button:hover{color:var(--text)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{margin:0;font-size:16px;font-weight:750;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card p{margin:0;color:var(--muted);font-size:13.5px}
+.card .row{margin-top:auto;padding-top:6px}
+.st{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.st.live{background:var(--inv);color:var(--inv-text)} .st.wait{box-shadow:inset 0 0 0 1px var(--warn);background:transparent;color:var(--warn)}
+.sect{margin:30px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sect span{color:var(--muted);font-size:13.5px}
+.copybox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
+.copybox .hd{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.copybox .hd b{font-size:14.5px}
+.copybox .hd .meta{color:var(--faint);font-size:12.5px}
+.copybox pre{margin:0;white-space:pre-wrap;word-break:break-word;font:400 13px/1.5 var(--mono);color:var(--muted);max-height:180px;overflow:auto}
+.copygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+@media (max-width:420px){.copygrid{grid-template-columns:1fr}}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.todo li:last-child{border:0}
+.todo input{min-height:0;width:18px;height:18px;margin-top:2px;flex:none;accent-color:#fff}
+.todo label{flex:1;min-width:0}
+.todo .meta{display:block;color:var(--faint);font-size:12.5px}
+.todo a{color:var(--text)}
+.form label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px;font-weight:600}
+.form input,.form textarea,.form select{width:100%}
+.form .check input{width:18px;height:18px;flex:0 0 auto;padding:0;margin:0;accent-color:var(--text)}
+.form label.check{display:flex;flex-direction:row}
+textarea{font:400 14px/1.5 var(--sans);color:var(--text);background:var(--panel-2);border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;min-height:120px;resize:vertical}
+textarea:focus{outline:2px solid var(--text);outline-offset:2px}
+.hint2{color:var(--faint);font-size:12.5px;margin:6px 0 0}
+.log{font:400 12.5px/1.5 var(--mono);color:var(--muted);white-space:pre-wrap;margin:12px 0 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.callout-first{background:var(--inv);color:var(--inv-text);border-radius:16px;padding:16px 20px;margin:0 0 16px;font-size:16px}
+.card .links{margin-top:4px}
+@media (max-width:560px){#when{display:none}header{gap:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true"></span>HeroLoop <small>Manager</small></div>
+    <span class="sp"></span>
+    <span id="when" class="meta" style="color:var(--faint);font-size:13px"></span>
+    <button class="btn ghost xs" id="refresh" hidden>Yenile</button>
+    <button class="btn ghost xs" id="logout" hidden>Çıkış</button>
+  </header>
+
+  <!-- login -->
+  <section id="login" class="login panel">
+    <h1>Giriş</h1>
+    <p class="sub" style="margin:0">Keygen token'ını yapıştır. Token yalnızca bu tarayıcıda kalır, hiçbir sunucuya gönderilmez. Sadece Keygen'e doğrudan istek atılır.</p>
+    <form id="loginForm" autocomplete="off">
+      <label for="tok">Keygen token</label>
+      <input id="tok" type="password" placeholder="prod-…" spellcheck="false" required>
+      <label class="check"><input type="checkbox" id="remember"> Bu cihazda hatırla</label>
+      <button class="btn" type="submit">Giriş yap</button>
+      <p class="err" id="loginErr" hidden></p>
+    </form>
+    <p class="note">Token: Keygen → API Tokens → New Token → Product Token (HeroLoop). Make'e koyduğun token da çalışır.</p>
+  </section>
+
+  <!-- dashboard -->
+  <main id="dash" hidden>
+    <nav class="tabs" role="tablist" aria-label="Bölümler">
+      <button role="tab" data-tab="home" aria-selected="true">Özet</button>
+      <button role="tab" data-tab="sales" aria-selected="false">Satışlar</button>
+      <button role="tab" data-tab="promo" aria-selected="false">Tanıtım</button>
+      <button role="tab" data-tab="discord" aria-selected="false">Discord</button>
+      <button role="tab" data-tab="site" aria-selected="false">Site</button>
+    </nav>
+
+    <!-- ============ ÖZET ============ -->
+    <section data-pane="home">
+      <h1>Özet</h1>
+      <p class="sub" id="hSub">HeroLoop'un tamamı tek ekranda.</p>
+      <div class="callout-first" id="hFirst" hidden></div>
+      <div class="stats">
+        <div class="stat hero"><div class="lab">Aktif abone</div><div class="val" id="hActive">–</div><div class="hint" id="hActiveHint">yükleniyor</div></div>
+        <div class="stat"><div class="lab">Haftalık gelir</div><div class="val" id="hWeek">–</div><div class="hint">Stripe kesintisi öncesi</div></div>
+        <div class="stat"><div class="lab">Son satış</div><div class="val" id="hLast" style="font-size:22px">–</div><div class="hint" id="hLastHint"></div></div>
+        <div class="stat"><div class="lab">Gerçek müşteri</div><div class="val" id="hReal">–</div><div class="hint">senin test alımların hariç</div></div>
+      </div>
+
+      <div class="sect"><h2>Hızlı işlemler</h2><span>Tek tıkla</span></div>
+      <div class="chips" id="hQuick" style="margin-top:0"></div>
+
+      <div class="sect"><h2>Otomatik görevler</h2><span>Claude bunları kendi yapar; o saatte bilgisayar, Claude uygulaması ve Chrome açık olmalı</span></div>
+      <div class="panel"><ul class="todo" id="hAuto"></ul>
+        <p class="hint2" style="margin-top:10px">Saatini değiştirmek, durdurmak ya da yeni görev eklemek için Claude'a yazman yeterli: "forum görevini 18:00'e al" gibi.</p></div>
+
+      <div class="sect"><h2>Tüm hesaplar</h2><span>Her şeyin linki burada</span></div>
+      <div class="cards" id="hLinks"></div>
+
+      <div class="sect"><h2>Videolar</h2><span>Paylaşmaya hazır, isimler gizli</span></div>
+      <div class="cards" id="hVideos"></div>
+    </section>
+
+    <!-- ============ TANITIM ============ -->
+    <section data-pane="promo" hidden>
+      <h1>Tanıtım</h1>
+      <p class="sub">HeroLoop'un yayında olduğu her yer, hazır metinler ve yapılacaklar. Durumları buradan değiştirebilirsin, bu tarayıcıda saklanır.</p>
+      <div class="cards" id="listings"></div>
+
+      <div class="sect"><h2>Yapılacaklar</h2><span>Müşterinin seni bulması için sırayla</span></div>
+      <div class="panel"><ul class="todo" id="todo"></ul></div>
+
+      <div class="sect"><h2>Hazır metinler</h2><span>Kopyala, yapıştır, paylaş. Hepsi İngilizce.</span></div>
+      <div class="copygrid" id="copies"></div>
+    </section>
+
+    <!-- ============ DISCORD ============ -->
+    <section data-pane="discord" hidden>
+      <h1>Discord</h1>
+      <p class="sub">Sunucundaki duyuru kanalına buradan mesaj at. <a href="https://discord.gg/EMkGjmuB3" target="_blank" rel="noopener" style="color:var(--text)">Sunucuyu aç ↗</a></p>
+      <div class="grid2">
+        <div class="panel form">
+          <h2>Duyuru gönder</h2>
+          <div class="chips" id="dTpl"></div>
+          <label for="dMsg">Mesaj</label>
+          <textarea id="dMsg" rows="7" placeholder="Write the announcement in English…"></textarea>
+          <label class="check" style="margin:12px 0 0"><input type="checkbox" id="dEveryone"> @everyone ile herkese bildirim gönder</label>
+          <div class="row" style="margin-top:14px"><button class="btn" id="dSend">Gönder</button><span class="meta" id="dOut" style="color:var(--muted);font-size:13px"></span></div>
+        </div>
+        <div class="panel form">
+          <h2>Bağlantı</h2>
+          <p class="hint2" id="dState" style="margin-top:8px"></p>
+          <label for="dHook">Webhook adresi (bir kere)</label>
+          <input id="dHook" type="password" placeholder="https://discord.com/api/webhooks/…" spellcheck="false" autocomplete="off">
+          <div class="row" style="margin-top:10px"><button class="btn ghost xs" id="dSave">Kaydet</button><button class="btn danger xs" id="dForget">Unut</button></div>
+          <p class="hint2">Nasıl alınır: Discord'da duyuru kanalının yanındaki ⚙️ → Integrations → Webhooks → New Webhook → Copy Webhook URL. Buraya yapıştır. Adres sadece bu tarayıcıda kalır.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SITE ============ -->
+    <section data-pane="site" hidden>
+      <h1>Site</h1>
+      <p class="sub">heroloop.org'daki fiyat, linkler ve duyuru bandı. Kaydet'e basınca site 1 dakika içinde güncellenir.</p>
+      <div class="grid2">
+        <div class="panel form" id="cfgForm">
+          <h2>Ayarlar</h2>
+          <label for="c_notice">Duyuru bandı (sitenin en üstünde; boş bırakırsan görünmez)</label>
+          <input id="c_notice" data-key="notice" data-type="str" placeholder="e.g. Fishing update is live: 40 casts per run">
+          <label for="c_price">Haftalık fiyat ($)</label>
+          <input id="c_price" data-key="price" data-type="num" inputmode="decimal">
+          <p class="hint2">Fiyatı değiştirirsen Stripe'taki fiyatı da değiştirmen gerekir; müşteriden Stripe'taki fiyat çekilir.</p>
+          <label for="c_refundDays">İade süresi (gün)</label>
+          <input id="c_refundDays" data-key="refundDays" data-type="num" inputmode="numeric">
+          <label for="c_checkoutUrl">Satın alma linki (Stripe)</label>
+          <input id="c_checkoutUrl" data-key="checkoutUrl" data-type="str">
+          <label for="c_manageUrl">Abonelik yönetim linki (Stripe portal)</label>
+          <input id="c_manageUrl" data-key="manageUrl" data-type="str">
+          <label for="c_discordUrl">Discord davet linki</label>
+          <input id="c_discordUrl" data-key="discordUrl" data-type="str">
+          <label for="c_supportEmail">Destek e-postası</label>
+          <input id="c_supportEmail" data-key="supportEmail" data-type="str">
+          <div class="row" style="margin-top:16px"><button class="btn" id="cSave">Kaydet ve yayınla</button><a class="btn ghost" href="/" target="_blank" rel="noopener">Siteyi aç ↗</a></div>
+          <div class="log" id="cLog"></div>
+        </div>
+        <div class="panel form">
+          <h2>Netlify bağlantısı</h2>
+          <p class="hint2" id="nState" style="margin-top:8px"></p>
+          <label for="nTok">Netlify token (bir kere)</label>
+          <input id="nTok" type="password" placeholder="nfp_…" spellcheck="false" autocomplete="off">
+          <div class="row" style="margin-top:10px"><button class="btn ghost xs" id="nSave">Kaydet</button><button class="btn danger xs" id="nForget">Unut</button></div>
+          <p class="hint2">Masaüstündeki HeroLoop\owner_kit\netlify_token.txt dosyasındaki token. Sadece bu tarayıcıda kalır, yalnızca Netlify'a gönderilir. Her yayın Netlify planından birkaç kredi harcar; değişiklikleri toplu kaydet.</p>
+          <div class="links" style="margin-top:16px">
+            <a href="https://app.netlify.com/sites/inspiring-bonbon-4f4f1a/deploys" target="_blank" rel="noopener">Netlify yayın geçmişi ↗</a>
+            <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console ↗</a>
+            <a href="https://dashboard.stripe.com/products" target="_blank" rel="noopener">Stripe ürün ve fiyatlar ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SATIŞLAR ============ -->
+    <section data-pane="sales" hidden>
+    <h1>Satışlar ve anahtarlar</h1>
+    <p class="sub" id="subline">Yükleniyor…</p>
+
+    <div class="stats">
+      <div class="stat hero"><div class="lab">Aktif abone</div><div class="val" id="sActive">–</div><div class="hint" id="sActiveHint"></div></div>
+      <div class="stat"><div class="lab">Haftalık gelir</div><div class="val" id="sWeek">–</div><div class="hint" id="sMonth"></div></div>
+      <div class="stat"><div class="lab">Bu hafta satış</div><div class="val" id="s7">–</div><div class="hint" id="s30"></div></div>
+      <div class="stat"><div class="lab">Toplam satış</div><div class="val" id="sAll">–</div><div class="hint" id="sCancel"></div></div>
+      <div class="stat"><div class="lab">Etkin PC</div><div class="val" id="sPc">–</div><div class="hint" id="sNoPc"></div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <div class="chart-head"><h2>Son 30 gün</h2><span>Günlük yeni satış</span></div>
+        <div class="bars" id="bars"></div>
+        <div class="axis"><span id="ax0"></span><span>bugün</span></div>
+      </div>
+      <div class="panel">
+        <h2 style="margin-bottom:6px">Elle anahtar oluştur</h2>
+        <form class="newlic" id="newForm" autocomplete="off">
+          <label for="nEmail">E-posta veya isim</label>
+          <input id="nEmail" required placeholder="arkadas@ornek.com">
+          <div class="row" style="margin-top:12px"><button class="btn xs" type="submit">Oluştur</button><span id="nOut" class="meta" style="font-size:13px;color:var(--muted)"></span></div>
+        </form>
+        <div class="links" style="margin-top:16px">
+          <a href="https://dashboard.stripe.com/subscriptions" target="_blank" rel="noopener">Stripe aboneliklerin ↗</a>
+          <a href="https://app.keygen.sh/licenses" target="_blank" rel="noopener">Keygen lisansları ↗</a>
+          <a href="https://us2.make.com/3484574/scenarios/7119626/logs" target="_blank" rel="noopener">Make otomasyon geçmişi ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tools">
+      <input id="q" type="search" placeholder="E-posta, anahtar veya PC adı ara…">
+      <div class="seg" role="group" aria-label="Durum filtresi">
+        <button data-f="all" aria-pressed="true">Hepsi</button>
+        <button data-f="ACTIVE" aria-pressed="false">Aktif</button>
+        <button data-f="cancel" aria-pressed="false">İptal planlandı</button>
+        <button data-f="SUSPENDED" aria-pressed="false">Bitti / askıda</button>
+        <button data-f="nopc" aria-pressed="false">Etkinleştirilmemiş</button>
+        <button data-f="manual" aria-pressed="false">Elle</button>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Müşteri</th><th>Anahtar</th><th>Abonelik</th><th>Anahtar durumu</th><th>PC</th><th>Son kontrol</th><th>Alındı</th><th style="text-align:right">İşlem</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>Kayıt yok.</div>
+    </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+'use strict';
+var ACC='bd980331-a975-42d4-8e1d-7cfdf79c9fa7', POLICY='092e47d7-3b6e-445f-9f56-456f68b5a30d', PRICE=9.99;
+var API='https://api.keygen.sh/v1/accounts/'+ACC+'/';
+var $=function(id){return document.getElementById(id);};
+var TK='hl-mgr-token', token=null, lic=[], mach=[], filter='all';
+
+function store(){ try{ return localStorage.getItem(TK)||sessionStorage.getItem(TK); }catch(e){ return null; } }
+function save(t,rem){ try{ (rem?localStorage:sessionStorage).setItem(TK,t); }catch(e){} }
+function forget(){ try{ localStorage.removeItem(TK); sessionStorage.removeItem(TK); }catch(e){} }
+
+function api(path,opt){
+  opt=opt||{};
+  return fetch(API+path,{method:opt.method||'GET',headers:{'Authorization':'Bearer '+token,'Accept':'application/json','Content-Type':'application/json'},
+    body:opt.body?JSON.stringify(opt.body):undefined}).then(function(r){
+      if(r.status===204) return {};
+      return r.json().then(function(j){ if(!r.ok){ var e=new Error((j.errors&&j.errors[0]&&(j.errors[0].detail||j.errors[0].title))||('HTTP '+r.status)); e.status=r.status; throw e; } return j; });
+    });
+}
+function all(kind){
+  var out=[];
+  function page(n){ return api(kind+'?page[size]=100&page[number]='+n).then(function(j){ out=out.concat(j.data||[]); return (j.links&&j.links.next&&n<50)?page(n+1):out; }); }
+  return page(1);
+}
+function toast(t){ var e=$('toast'); e.textContent=t; e.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(function(){e.hidden=true;},2200); }
+function fmtDate(s){ if(!s) return '—'; var d=new Date(s); return d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}); }
+function ago(s){ if(!s) return 'hiç'; var m=(Date.now()-new Date(s))/60000; if(m<2) return 'şimdi'; if(m<60) return Math.round(m)+' dk önce'; if(m<1440) return Math.round(m/60)+' sa önce'; return Math.round(m/1440)+' gün önce'; }
+function money(n){ return '$'+n.toFixed(2); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+function paid(l){ var m=l.attributes.metadata||{}; return !!(m.stripeSubscription); }
+function ts(v){ var n=Number(v); return (v===''||v==null||isNaN(n)||n<=0)?null:n*1000; }
+function dShort(ms){ return new Date(ms).toLocaleDateString('tr-TR',{day:'numeric',month:'short'}); }
+function nextRenewal(l){ var m=l.attributes.metadata||{}, pe=ts(m.periodEnd); if(pe&&pe>Date.now()) return pe;
+  var c=new Date(l.attributes.created).getTime(), W=7*86400000; return c+Math.ceil((Date.now()-c)/W)*W; }
+function sub(l){ var A=l.attributes, m=A.metadata||{};
+  if(!paid(l)) return {k:'manual',t:'—',d:'elle verilen anahtar'};
+  if(A.status==='SUSPENDED'||A.status==='BANNED'||m.subStatus==='canceled') return {k:'ended',t:'Bitti',d:'abonelik sona erdi'};
+  var ca=ts(m.cancelAt)||((m.cancelAtPeriodEnd==='true')?ts(m.periodEnd):null);
+  if(ca||m.cancelAtPeriodEnd==='true') return {k:'cancel',t:'İptal edildi',d:ca?dShort(ca)+' tarihinde biter':'dönem sonunda biter'};
+  if(m.subStatus==='past_due'||m.subStatus==='unpaid') return {k:'pastdue',t:'Ödeme alınamadı',d:'Stripe tekrar deniyor'};
+  return {k:'active',t:'Devam ediyor',d:'yenileme '+dShort(nextRenewal(l))+(ts(m.periodEnd)?'':' (tahmini)')}; }
+function machinesOf(l){ return mach.filter(function(m){ return m.relationships&&m.relationships.license&&m.relationships.license.data&&m.relationships.license.data.id===l.id; }); }
+
+function load(){
+  $('subline').textContent='Yükleniyor…';
+  return Promise.all([all('licenses'),all('machines')]).then(function(r){
+    lic=r[0].sort(function(a,b){ return new Date(b.attributes.created)-new Date(a.attributes.created); });
+    mach=r[1];
+    render();
+    $('when').textContent='Güncellendi '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+  });
+}
+
+function render(){
+  var now=Date.now(), D=86400000;
+  var p=lic.filter(paid);
+  var act=p.filter(function(l){ return sub(l).k==='active'||sub(l).k==='pastdue'; });
+  var planned=p.filter(function(l){ return sub(l).k==='cancel'; }).length;
+  var cancelled=p.filter(function(l){ return sub(l).k==='ended'; }).length;
+  var s7=p.filter(function(l){ return now-new Date(l.attributes.created)<7*D; }).length;
+  var s30=p.filter(function(l){ return now-new Date(l.attributes.created)<30*D; }).length;
+  var withPc=lic.filter(function(l){ return machinesOf(l).length>0; }).length;
+  $('sActive').textContent=act.length;
+  $('sActiveHint').textContent=planned+' iptal planlandı · '+(lic.length-p.length)+' elle hariç';
+  $('sWeek').textContent=money(act.length*PRICE);
+  $('sMonth').textContent='aylık ≈ '+money(act.length*PRICE*52/12)+' (Stripe kesintisi öncesi)';
+  $('s7').textContent=s7; $('s30').textContent='son 30 gün: '+s30;
+  $('sAll').textContent=p.length; $('sCancel').textContent=planned+' iptal planlandı · '+cancelled+' bitti';
+  $('sPc').textContent=mach.length; $('sNoPc').textContent=(lic.length-withPc)+' anahtar henüz kullanılmadı';
+  $('subline').textContent=p.length+' satış · '+lic.length+' anahtar · fiyat '+money(PRICE)+'/hafta';
+
+  // chart
+  var b=$('bars'); b.textContent=''; var start=new Date(); start.setHours(0,0,0,0); start=start.getTime()-29*D; var max=1, cnt=[];
+  for(var i=0;i<30;i++){ var a=start+i*D; var c=p.filter(function(l){ var t=new Date(l.attributes.created).getTime(); return t>=a&&t<a+D; }).length; cnt.push([a,c]); if(c>max) max=c; }
+  cnt.forEach(function(x){ var e=document.createElement('div'); e.className='bar'+(x[1]?' has':''); e.style.height=(x[1]?Math.max(8,x[1]/max*100):2)+'%';
+    e.setAttribute('data-tip',new Date(x[0]).toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+': '+x[1]+' satış'); b.appendChild(e); });
+  $('ax0').textContent=new Date(start).toLocaleDateString('tr-TR',{day:'numeric',month:'short'});
+  table();
+  window.__hl={lic:lic,mach:mach,sub:sub,paid:paid,price:PRICE};
+  try{ document.dispatchEvent(new CustomEvent('hl:data')); }catch(e){}
+}
+
+function table(){
+  var q=$('q').value.trim().toLowerCase(), tb=$('rows'); tb.textContent='';
+  var list=lic.filter(function(l){
+    var A=l.attributes, ms=machinesOf(l);
+    if(filter==='ACTIVE'&&!(A.status!=='SUSPENDED'&&A.status!=='BANNED')) return false;
+    if(filter==='SUSPENDED'&&!(A.status==='SUSPENDED'||A.status==='BANNED')) return false;
+    if(filter==='nopc'&&ms.length) return false;
+    if(filter==='cancel'&&sub(l).k!=='cancel') return false;
+    if(filter==='manual'&&paid(l)) return false;
+    if(!q) return true;
+    var hay=[A.name,A.key,(A.metadata||{}).email].concat(ms.map(function(m){return m.attributes.name;})).join(' ').toLowerCase();
+    return hay.indexOf(q)>=0;
+  });
+  $('empty').hidden=list.length>0;
+  list.forEach(function(l){
+    var A=l.attributes, ms=machinesOf(l), m=ms[0], susp=(A.status==='SUSPENDED'||A.status==='BANNED'), S=sub(l);
+    var tr=document.createElement('tr');
+    tr.innerHTML=
+      '<td><div class="em">'+esc((A.metadata||{}).email||A.name||'—')+(paid(l)?'':'<span class="tag">elle</span>')+'</div>'+
+        '<div class="meta">'+esc(A.name&&(A.metadata||{}).email!==A.name?A.name:(paid(l)?'Stripe aboneliği':''))+'</div></td>'+
+      '<td><button class="k" title="Kopyala" data-copy="'+esc(A.key)+'">'+esc(A.key.slice(0,13))+'…</button></td>'+
+      '<td><span class="sub '+S.k+'">'+S.t+'</span><div class="meta">'+esc(S.d)+'</div></td>'+
+      '<td><span class="pill '+esc(A.status)+'"><i></i>'+(A.status==='ACTIVE'?'Aktif':susp?'İptal / askıda':esc(A.status))+'</span></td>'+
+      '<td>'+(m?'<div class="em">'+esc(m.attributes.name||'PC')+'</div><div class="meta">'+esc(m.attributes.platform||'')+' · '+ago(m.attributes.created)+'</div>':'<span class="meta">etkinleştirilmedi</span>')+'</td>'+
+      '<td><span class="meta" title="'+esc(fmtDate(A.lastValidated))+'">'+ago(A.lastValidated)+'</span></td>'+
+      '<td><span class="meta">'+fmtDate(A.created)+'</span></td>'+
+      '<td><div class="acts">'+
+        (m?'<button class="btn ghost xs" data-act="reset" data-id="'+esc(m.id)+'">PC sıfırla</button>':'')+
+        (susp?'<button class="btn ghost xs" data-act="reinstate" data-id="'+esc(l.id)+'">Aç</button>'
+             :'<button class="btn danger xs" data-act="suspend" data-id="'+esc(l.id)+'">Askıya al</button>')+
+      '</div></td>';
+    tb.appendChild(tr);
+  });
+}
+
+// actions: one click arms the button, a second click within 3 s does it
+document.addEventListener('click',function(e){
+  var c=e.target.closest('[data-copy]');
+  if(c){ var t=c.getAttribute('data-copy'); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Anahtar kopyalandı');},function(){ toast(t); }); return; }
+  var b=e.target.closest('[data-act]'); if(!b) return;
+  if(!b.classList.contains('armed')){ b.dataset.label=b.textContent; b.classList.add('armed'); b.textContent='Emin misin?'; setTimeout(function(){ if(b.isConnected&&b.classList.contains('armed')){ b.classList.remove('armed'); b.textContent=b.dataset.label; } },3000); return; }
+  var act=b.getAttribute('data-act'), id=b.getAttribute('data-id'); b.disabled=true; b.textContent='…';
+  var p= act==='reset' ? api('machines/'+id,{method:'DELETE'})
+       : api('licenses/'+id+'/actions/'+act,{method:'POST'});
+  p.then(function(){ toast(act==='reset'?'PC sıfırlandı, anahtar başka PC\'de kullanılabilir':act==='suspend'?'Anahtar askıya alındı':'Anahtar yeniden açıldı'); return load(); })
+   .catch(function(err){ toast('Hata: '+err.message); b.disabled=false; b.classList.remove('armed'); b.textContent=b.dataset.label; });
+});
+
+$('newForm').addEventListener('submit',function(e){
+  e.preventDefault(); var v=$('nEmail').value.trim(); if(!v) return; $('nOut').textContent='Oluşturuluyor…';
+  api('licenses',{method:'POST',body:{data:{type:'licenses',attributes:{name:v,metadata:{email:v,source:'manager'}},relationships:{policy:{data:{type:'policies',id:POLICY}}}}}})
+    .then(function(j){ var k=j.data.attributes.key; $('nOut').innerHTML='<button class="k" data-copy="'+esc(k)+'">'+esc(k)+'</button>'; $('nEmail').value=''; return load(); })
+    .catch(function(err){ $('nOut').textContent='Hata: '+err.message; });
+});
+
+document.querySelectorAll('.seg button').forEach(function(b){ b.addEventListener('click',function(){
+  document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed','false');}); b.setAttribute('aria-pressed','true'); filter=b.getAttribute('data-f'); table(); }); });
+$('q').addEventListener('input',table);
+$('refresh').addEventListener('click',function(){ load().catch(fail); });
+$('logout').addEventListener('click',function(){ forget(); location.reload(); });
+
+function fail(err){
+  if(err&&(err.status===401||err.status===403)){ forget(); show(false); $('loginErr').hidden=false; $('loginErr').textContent='Token geçersiz ya da yetkisi yok.'; return; }
+  $('subline').textContent='Veri alınamadı: '+(err&&err.message||err);
+}
+function show(on){ $('login').hidden=on; $('dash').hidden=!on; $('refresh').hidden=!on; $('logout').hidden=!on; }
+
+$('loginForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  token=($('tok').value||'').replace(/[^A-Za-z0-9_-]/g,'');
+  var btn=e.submitter||document.querySelector('#loginForm button'), err=$('loginErr');
+  err.hidden=true;
+  if(!/^(prod|admin|user|env|activ)-[A-Za-z0-9]{20,}/.test(token)){ err.hidden=false; err.textContent="Bu bir Keygen token'ı değil. Keygen token'ı 'prod-' ile başlar."; return; }
+  btn.disabled=true; btn.textContent='Kontrol ediliyor…';
+  api('licenses?page[size]=1&page[number]=1').then(function(){ save(token,$('remember').checked); $('tok').value=''; show(true); return load(); })
+    .catch(function(x){ err.hidden=false; err.textContent=(x&&(x.status===401||x.status===403))?'Token geçersiz ya da yetkisi yok.':'Bağlanılamadı: '+(x&&x.message||x); })
+    .then(function(){ btn.disabled=false; btn.textContent='Giriş yap'; });
+});
+
+token=store();
+if(token){ show(true); load().catch(fail); }
+setInterval(function(){ if(token&&!document.hidden&&!$('dash').hidden) load().catch(function(){}); },120000);
+})();
+</script>
+<script>
+/* ============ Control center: tabs, promotion, Discord, site settings ============ */
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function get(k,d){ try{ var v=localStorage.getItem(k); return v==null?d:v; }catch(e){ return d; } }
+function put(k,v){ try{ if(v==null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} }
+function toast(t){ var e=$('toast'); e.textContent=t; e.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(function(){e.hidden=true;},2400); }
+function copy(t){ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Kopyalandı');},function(){ toast('Kopyalanamadı, metni seçip kopyala'); }); }
+
+/* ---------- tabs ---------- */
+var TABS=['home','sales','promo','discord','site'];
+function showTab(t){
+  if(TABS.indexOf(t)<0) t='home';
+  document.querySelectorAll('[data-pane]').forEach(function(p){ p.hidden=p.getAttribute('data-pane')!==t; });
+  document.querySelectorAll('.tabs [data-tab]').forEach(function(b){ b.setAttribute('aria-selected',String(b.getAttribute('data-tab')===t)); });
+  if(t==='site') loadCfg();
+}
+document.querySelectorAll('.tabs [data-tab]').forEach(function(b){ b.addEventListener('click',function(){ var t=b.getAttribute('data-tab'); history.replaceState(null,'','#'+t); showTab(t); }); });
+window.addEventListener('hashchange',function(){ showTab(location.hash.slice(1)); });
+showTab(location.hash.slice(1));
+
+/* ---------- promotion: where HeroLoop is listed ---------- */
+var SITE='https://heroloop.org', VIDEO='https://youtu.be/lpSL57R2pyQ', DISCORD='https://discord.gg/EMkGjmuB3';
+var LIST=[
+  {id:'site', name:'heroloop.org', st:'live', url:SITE, open:'Siteyi aç', note:'Satış sayfası. Herkesin geldiği yer.'},
+  {id:'epicnpc', name:'EpicNPC', st:'live', url:'https://www.epicnpc.com/threads/heroloop-bit-heroes-bot-raids-quests-pvp-fishing-9-99-usd-a-week.3268591/', open:'İlanı aç', note:'Botting, Exploits, Cheats bölümü. Günde bir kez konudaki Bump butonuna bas, ilan en üste çıkar. Discord linki bu forumda yasak.'},
+  {id:'epvp', name:'ElitePvPers', st:'wait', url:'https://www.elitepvpers.com/forum/browsergames-trading/', open:'Bölümü aç', note:'Browsergames Trading. Moderatör onayı bekliyor. Onaylanınca 24 saatte bir Bump butonuna bas.'},
+  {id:'youtube', name:'YouTube', st:'live', url:'https://studio.youtube.com/', open:'Studio', note:'Tanıtım videosu: '+VIDEO},
+  {id:'discord', name:'Discord', st:'live', url:DISCORD, open:'Sunucu', note:'Topluluk ve destek. Duyurular için Discord sekmesi.'},
+  {id:'x', name:'X (@heroloopapp)', st:'live', url:'https://x.com/heroloopapp', open:'Profil', note:'Logo, kapak ve 2 videolu paylaşım yayında. Claude her gün bir kısa paylaşım yapar.'},
+  {id:'tiktok', name:'TikTok (@heroloopapp)', st:'live', url:'https://www.tiktok.com/tiktokstudio/content', open:'Studio', note:'2 video yayında, 3. video 21 Kasım 19:07\'de otomatik. Profil linki 1.000 takipçide açılır.'},
+  {id:'github', name:'GitHub', st:'live', url:'https://github.com/heroloopapp/bit-heroes-bot', open:'Sayfa', note:'"bit heroes bot" aramasında üstte çıkan türden bir tanıtım sayfası. Hesap: heroloopapp.'},
+  {id:'google', name:'Google arama', st:'live', url:'https://search.google.com/search-console?resource_id=https%3A%2F%2Fheroloop.org%2F', open:'Search Console', note:'Site doğrulandı, site haritası gönderildi, ana sayfa Google\'da. Kaç kişinin aramadan geldiğini burada görürsün.'},
+  {id:'bing', name:'Bing arama', st:'live', url:'https://www.bing.com/webmasters/home?siteUrl=https://heroloop.org/', open:'Webmaster', note:'Google\'dan aktarıldı.'},
+  {id:'seo', name:'SEO sayfaları', st:'live', url:SITE+'/bit-heroes-bots-2026.html', open:'Bots in 2026', note:'Fishing bot ve "Bit Heroes bots in 2026" sayfaları yayında, Google\'a tarama için gönderildi.'},
+  {id:'mpgh', name:'MPGH', st:'wait', url:'https://www.mpgh.net/forum/', open:'Forum', note:'Hesap var (HeroLoop). Link paylaşmak için 15 mesaj gerekiyor; o zamana kadar ilan yok.'}
+];
+var ST={live:'Yayında',wait:'Bekliyor',todo:'Yapılacak'}, ORDER=['todo','wait','live'];
+function stOf(x){ return get('hl-st-'+x.id,x.st); }
+function renderListings(){
+  var box=$('listings'); box.textContent='';
+  LIST.forEach(function(x){
+    var s=stOf(x), c=document.createElement('div'); c.className='card';
+    c.innerHTML='<h3>'+esc(x.name)+' <button class="st '+(s==='live'?'live':s==='wait'?'wait':'')+'" data-cycle="'+x.id+'" title="Durumu değiştir" style="border:0;cursor:pointer;font-family:inherit">'+ST[s]+'</button></h3>'+
+      '<p>'+esc(x.note)+'</p><div class="row"><a class="btn ghost xs" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.open)+' ↗</a></div>';
+    box.appendChild(c);
+  });
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-cycle]'); if(b){ var x=LIST.filter(function(l){return l.id===b.getAttribute('data-cycle');})[0]; var s=stOf(x); put('hl-st-'+x.id,ORDER[(ORDER.indexOf(s)+1)%3]); renderListings(); return; }
+  var c=e.target.closest('[data-copytext]'); if(c){ copy(COPIES[+c.getAttribute('data-copytext')].t); }
+});
+
+var TODO=[
+  ['g','Siteyi Google\'a tanıt','Yapıldı: doğrulandı, site haritası ve 3 sayfa gönderildi.','https://search.google.com/search-console',1],
+  ['b','Bing\'e tanıt','Yapıldı: Google\'dan aktarıldı.','https://www.bing.com/webmasters',1],
+  ['t','TikTok hesabı ve ilk videolar','Yapıldı: logo, 2 video yayında, 3. video otomatik.','https://www.tiktok.com/tiktokstudio/content',1],
+  ['x','X hesabı ve ilk paylaşımlar','Yapıldı: logo, kapak, 2 videolu paylaşım. Claude her gün bir paylaşım yapar.','https://x.com/heroloopapp',1],
+  ['h','GitHub tanıtım sayfası','Yapıldı: github.com/heroloopapp/bit-heroes-bot','https://github.com/heroloopapp/bit-heroes-bot',1],
+  ['e','Forum ilanlarını öne çıkar','Claude her gün 14:23\'te ElitePvPers\'ı ücretsiz bump\'lar (EpicNPC\'de bump paralı, yapılmıyor).',''],
+  ['v','Yeni oyun kayıtları gönder','15-30 saniyelik kayıtlar; Claude video yapar, isimleri gizler, TikTok ve X\'e yükler. Haftada 2-3 video en iyi sonucu verir.',''],
+  ['r','İlk müşterilerden yorum iste','Discord\'da memnun kullanıcıdan forum konusuna kısa bir yorum yazmasını rica et. Yorumlu ilanlar daha çok satar.','']
+];
+function renderTodo(){
+  var ul=$('todo'); ul.textContent='';
+  TODO.forEach(function(t){
+    var sv=get('hl-todo-'+t[0],null), done=sv===null?!!t[4]:sv==='1', li=document.createElement('li');
+    li.innerHTML='<input type="checkbox" id="td_'+t[0]+'"'+(done?' checked':'')+'><label for="td_'+t[0]+'"><span style="'+(done?'text-decoration:line-through;color:var(--faint)':'font-weight:600')+'">'+esc(t[1])+'</span><span class="meta">'+esc(t[2])+(t[3]?' <a href="'+esc(t[3])+'" target="_blank" rel="noopener">Aç ↗</a>':'')+'</span></label>';
+    li.querySelector('input').addEventListener('change',function(e){ put('hl-todo-'+t[0],e.target.checked?'1':'0'); renderTodo(); });
+    ul.appendChild(li);
+  });
+}
+
+var COPIES=[
+  {h:'X (Twitter)',m:'≤ 280 karakter',t:'Bit Heroes on autopilot.\n\nHeroLoop runs quests, raids, PvP, GvG, world boss and fishing on Steam & Kongregate. Press F9 and walk away.\n\n$9.99/week, cancel anytime: '+SITE+'\n\n#BitHeroes #gaming'},
+  {h:'TikTok açıklaması',m:'dikey videoyla',t:'Press F9. Bit Heroes plays itself. Raids, quests, PvP and fishing on autopilot ⚔️🎣 Link: heroloop.org\n\n#bitheroes #gaming #idlegame #pcgaming #automation'},
+  {h:'Kısa tanıtım (Discord, Reddit yorumu, DM)',m:'sade metin',t:'HeroLoop is a Bit Heroes bot for Windows. It plays quests, raids, PvP, GvG, world boss, expeditions, invasion, trials, gauntlet and fishing on Steam and Kongregate, and switches heroes by itself. Press F9 and it runs.\n\nVideo: '+VIDEO+'\nWebsite: '+SITE+'\n$9.99/week, cancel anytime, 7-day refund window.'},
+  {h:'Forum ilanı (BBCode)',m:'ElitePvPers, MPGH gibi vBulletin forumları',t:'[CENTER][SIZE="5"][B]HeroLoop - Bit Heroes Bot[/B][/SIZE]\n[SIZE="3"]Press F9. Bit Heroes plays itself.[/SIZE]\n\n[B]Video:[/B] [URL]'+VIDEO+'[/URL]\n[B]Website:[/B] [URL]'+SITE+'[/URL]\n[B]Discord:[/B] [URL]'+DISCORD+'[/URL][/CENTER]\n\n[B]What it does[/B]\n[LIST]\n[*]Runs 9 activities on its own: Quest, PvP, GvG, World Boss, Raid, Expedition, Invasion, Trials, Gauntlet\n[*]Fishing, from the first cast to the last bait\n[*]Switches heroes by itself, with nothing to set up\n[*]Works on Steam and Kongregate (Chrome)\n[*]Reads the screen like a player does: no memory editing, no injection, no packet tampering\n[*]One-click updates while you are subscribed\n[/LIST]\n\n[B]Price[/B]\n[LIST]\n[*][B]$9.99 per week[/B], billed weekly through Stripe\n[*]Cancel any time; the bot keeps working until the paid week ends\n[*]7-day refund window\n[/LIST]\n\n[B]Please read[/B]\nUsing any automation tool in an online game can be against that game\'s terms of service and can get an account restricted. Use HeroLoop at your own risk.'},
+  {h:'Forum yorumu: soru gelince',m:'"is it safe / ban?" sorusuna',t:'HeroLoop only looks at the screen and clicks like a player would: it does not read or change game memory and does not touch network traffic. That said, any automation can be against a game\'s rules, so I can\'t promise zero risk. Run it on an account you are willing to risk. There is a 7-day refund window if it is not for you.'},
+  {h:'YouTube açıklaması',m:'yeni video yüklerken',t:'HeroLoop plays Bit Heroes for you: quests, raids, PvP, GvG, world boss, expeditions, invasion, trials, gauntlet and fishing, on Steam and Kongregate. Press F9 and walk away.\n\nGet it: '+SITE+'\nDiscord: '+DISCORD+'\n\n$9.99/week, cancel anytime.\n\n#BitHeroes #BitHeroesBot #HeroLoop'}
+];
+function renderCopies(){
+  var g=$('copies'); g.textContent='';
+  COPIES.forEach(function(c,i){ var d=document.createElement('div'); d.className='copybox';
+    d.innerHTML='<div class="hd"><b>'+esc(c.h)+'</b><span class="meta">'+esc(c.m)+'</span><span class="sp"></span>'+(/^X /.test(c.h)?'<a class="btn xs" href="https://x.com/intent/post?text='+encodeURIComponent(c.t)+'" target="_blank" rel="noopener">X\'te paylaş ↗</a>':'')+'<button class="btn ghost xs" data-copytext="'+i+'">Kopyala</button></div><pre>'+esc(c.t)+'</pre>';
+    g.appendChild(d); });
+}
+renderListings(); renderTodo(); renderCopies();
+
+/* ---------- Özet (home) ---------- */
+var OWNER=['limozzy1@gmail.com'];
+function testIds(){ try{ return JSON.parse(get('hl-test-ids','[]'))||[]; }catch(e){ return []; } }
+function isTest(l){ var e=String((l.attributes.metadata||{}).email||l.attributes.name||'').toLowerCase(); return OWNER.indexOf(e)>=0||testIds().indexOf(l.id)>=0; }
+var XPOSTS=[
+  'Bit Heroes fishing on autopilot: casts at 40, hooks every bite, catches on the green block, stops when the bait runs out. '+SITE+'/bit-heroes-fishing-bot.html #BitHeroes',
+  'Still looking for BHBot? It was archived in 2021, and BHBotUnity stopped updates in 2024. Here is where Bit Heroes bots stand now: '+SITE+'/bit-heroes-bots-2026.html #BitHeroes',
+  'HeroLoop switches heroes by itself: when one runs out of energy, the next one plays. Nothing to set up. '+SITE+' #BitHeroes',
+  'Works with Bit Heroes on Steam and on Kongregate in Chrome. Same app, same key. $9.99/week, cancel anytime. '+SITE+' #BitHeroes'
+];
+var QUICK=[
+  ['Discord duyurusu','#discord',0],
+  ['Site duyuru bandı','#site',0],
+  ['X\'te paylaş','https://x.com/intent/post?text='+encodeURIComponent(XPOSTS[Math.floor(Date.now()/86400000)%XPOSTS.length]),1],
+  ['TikTok\'a video yükle','https://www.tiktok.com/tiktokstudio/upload',1],
+  ['Stripe ödemeleri','https://dashboard.stripe.com/payments',1],
+  ['Google arama verileri','https://search.google.com/search-console/performance/search-analytics?resource_id=https%3A%2F%2Fheroloop.org%2F',1],
+  ['Elle anahtar ver','#sales',0]
+];
+QUICK.forEach(function(q){ var a=document.createElement('a'); a.className='btn ghost xs'; a.textContent=q[0]+(q[2]?' ↗':''); a.href=q[1]; if(q[2]){a.target='_blank';a.rel='noopener';} else { a.addEventListener('click',function(e){ e.preventDefault(); history.replaceState(null,'',q[1]); showTab(q[1].slice(1)); window.scrollTo(0,0); }); } $('hQuick').appendChild(a); });
+
+var AUTO=[
+  ['Her gün 14:08','Telefonuna hatırlatma: "15 dk sonra bilgisayarı aç".'],
+  ['Her gün 14:23','ElitePvPers ilanını öne çıkarır, forum sorularını cevaplar, X\'e bir paylaşım yapar, Stripe\'ta ilk satışı kontrol eder, sana özet gönderir.'],
+  ['21 Kasım 18:52','Telefonuna hatırlatma: TikTok paylaşımı için bilgisayarı aç.'],
+  ['21 Kasım 19:07','Aktiviteler videosunu TikTok\'a yükler.'],
+  ['Her satışta (anında)','Stripe → Make → Keygen: lisans anahtarı üretilir ve müşteriye e-postayla gider. İptal/ödeme sorunu olunca anahtar otomatik kapanır.']
+];
+var ul=$('hAuto'); AUTO.forEach(function(a){ var li=document.createElement('li'); li.innerHTML='<span class="st live" style="flex:none;margin-top:1px">'+esc(a[0])+'</span><label><span class="meta" style="color:var(--muted);font-size:14px">'+esc(a[1])+'</span></label>'; ul.appendChild(li); });
+
+var LINKS=[
+  ['Satış ve ödeme',[['Stripe ödemeleri','https://dashboard.stripe.com/payments'],['Stripe abonelikleri','https://dashboard.stripe.com/subscriptions'],['Keygen lisansları','https://app.keygen.sh/licenses'],['Make otomasyonu','https://us2.make.com/3484574/scenarios/7119626/logs']]],
+  ['Site',[['heroloop.org',SITE],['Netlify yayınları','https://app.netlify.com/sites/inspiring-bonbon-4f4f1a/deploys'],['Fishing bot sayfası',SITE+'/bit-heroes-fishing-bot.html'],['Bots in 2026 sayfası',SITE+'/bit-heroes-bots-2026.html']]],
+  ['Arama motorları',[['Google Search Console','https://search.google.com/search-console?resource_id=https%3A%2F%2Fheroloop.org%2F'],['Bing Webmaster','https://www.bing.com/webmasters/home?siteUrl=https://heroloop.org/'],['GitHub sayfası','https://github.com/heroloopapp/bit-heroes-bot']]],
+  ['Sosyal medya',[['X profili','https://x.com/heroloopapp'],['TikTok Studio','https://www.tiktok.com/tiktokstudio/content'],['YouTube Studio','https://studio.youtube.com/'],['Discord sunucusu',DISCORD]]],
+  ['Forumlar',[['EpicNPC ilanı','https://www.epicnpc.com/threads/heroloop-bit-heroes-bot-raids-quests-pvp-fishing-9-99-usd-a-week.3268591/'],['ElitePvPers bölümü','https://www.elitepvpers.com/forum/browsergames-trading/'],['MPGH','https://www.mpgh.net/forum/']]]
+];
+var hl=$('hLinks'); LINKS.forEach(function(g){ var c=document.createElement('div'); c.className='card'; c.innerHTML='<h3>'+esc(g[0])+'</h3><div class="links">'+g[1].map(function(l){ return '<a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>'; }).join('')+'</div>'; hl.appendChild(c); });
+
+var VIDS=[
+  ['Tanıtım (yatay, 31 sn)',SITE+'/media/heroloop_promo_v2.mp4','YouTube, X, site'],
+  ['Fishing on autopilot (dikey, 26 sn)',SITE+'/media/heroloop_tiktok_fishing.mp4','TikTok, Reels, Shorts'],
+  ['One key. Every activity. (dikey, 24 sn)',SITE+'/media/heroloop_tiktok_activities.mp4','TikTok, Reels, Shorts'],
+  ['İlk dikey kısa (31 sn)',SITE+'/media/heroloop_short_v2.mp4','TikTok, Reels, Shorts']
+];
+var hv=$('hVideos'); VIDS.forEach(function(v){ var c=document.createElement('div'); c.className='card'; c.innerHTML='<h3>'+esc(v[0])+'</h3><p>'+esc(v[2])+'</p><div class="row"><a class="btn ghost xs" href="'+esc(v[1])+'" target="_blank" rel="noopener">İzle / indir ↗</a></div>'; hv.appendChild(c); });
+
+function renderHome(){
+  var d=window.__hl; if(!d) return;
+  var D=86400000, paid=d.lic.filter(d.paid);
+  var act=paid.filter(function(l){ var k=d.sub(l).k; return k==='active'||k==='pastdue'; });
+  var real=paid.filter(function(l){ return !isTest(l); });
+  $('hActive').textContent=act.length;
+  $('hActiveHint').textContent=paid.length+' satış toplam';
+  $('hWeek').textContent='$'+(act.length*d.price).toFixed(2);
+  var last=paid[0];
+  if(last){ var m=Math.round((Date.now()-new Date(last.attributes.created))/60000);
+    $('hLast').textContent=m<60?m+' dk önce':m<1440?Math.round(m/60)+' sa önce':Math.round(m/1440)+' gün önce';
+    $('hLastHint').textContent=(last.attributes.metadata||{}).email||last.attributes.name||''; }
+  else { $('hLast').textContent='henüz yok'; $('hLastHint').textContent=''; }
+  $('hReal').textContent=real.length;
+  var f=$('hFirst');
+  if(real.length){ f.hidden=false; f.innerHTML='🎉 <b>'+(real.length===1?'İlk gerçek müşteri geldi!':real.length+' gerçek müşteri var!')+'</b> En son: '+esc((real[0].attributes.metadata||{}).email||real[0].attributes.name||'')+' · <a href="#sales" style="color:inherit">Satışlar sekmesi</a> · <button class="btn ghost xs" data-marktest="'+esc(real[0].id)+'">Bu benim test alımım</button>'; }
+  else { f.hidden=true; }
+  $('hSub').textContent='Güncellendi '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+' · her 2 dakikada kendini yeniler.';
+}
+document.addEventListener('hl:data',renderHome); renderHome();
+document.addEventListener('click',function(e){ var b=e.target.closest('[data-marktest]'); if(!b) return; var ids=testIds(); ids.push(b.getAttribute('data-marktest')); put('hl-test-ids',JSON.stringify(ids)); toast('Test alımı olarak işaretlendi'); renderHome(); });
+
+/* ---------- Discord announcements via webhook ---------- */
+var DK='hl-mgr-discord';
+var DTPL=[
+  ['Güncelleme','**HeroLoop update is out** 🎉\n\nWhat\'s new:\n• \n\nOpen HeroLoop and click **Update** to get it.'],
+  ['Hoş geldin','Welcome to the HeroLoop server! 👋\n\n• Get HeroLoop: '+SITE+'\n• Setup guide: '+SITE+'/guide.html\n• Questions? Ask here, we answer fast.'],
+  ['Bakım','⚠️ **Heads up:** Bit Heroes changed something today. HeroLoop may stop on some screens until the next update. We are on it and will post here when the fix is out.'],
+  ['Düzeldi','✅ **Fixed.** Open HeroLoop and click **Update**. Thanks for your patience!']
+];
+DTPL.forEach(function(t){ var b=document.createElement('button'); b.className='btn ghost xs'; b.type='button'; b.textContent=t[0]; b.addEventListener('click',function(){ $('dMsg').value=t[1]; $('dMsg').focus(); }); $('dTpl').appendChild(b); });
+function hookOk(h){ return /^https:\/\/(discord|discordapp)\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(h||''); }
+function dState(){ var h=get(DK,''); $('dState').textContent=hookOk(h)?'Bağlı ✓ Mesajlar duyuru kanalına gider.':'Henüz bağlı değil. Webhook adresini bir kere yapıştır.'; $('dSend').disabled=!hookOk(h); }
+$('dSave').addEventListener('click',function(){ var h=$('dHook').value.trim(); if(!hookOk(h)){ toast('Bu bir Discord webhook adresi değil'); return; } put(DK,h); $('dHook').value=''; dState(); toast('Discord bağlandı'); });
+$('dForget').addEventListener('click',function(){ put(DK,null); dState(); toast('Webhook silindi'); });
+$('dSend').addEventListener('click',function(){
+  var msg=$('dMsg').value.trim(); if(!msg){ toast('Mesaj boş'); return; }
+  if($('dEveryone').checked) msg='@everyone\n'+msg;
+  var b=$('dSend'); b.disabled=true; $('dOut').textContent='Gönderiliyor…';
+  fetch(get(DK,'')+'?wait=true',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:msg.slice(0,2000),username:'HeroLoop',allowed_mentions:{parse:$('dEveryone').checked?['everyone']:[]}})})
+    .then(function(r){ if(!r.ok) return r.text().then(function(t){ throw new Error('HTTP '+r.status+' '+t.slice(0,120)); }); $('dOut').textContent='Gönderildi ✓'; $('dMsg').value=''; $('dEveryone').checked=false; })
+    .catch(function(e){ $('dOut').textContent='Hata: '+e.message; })
+    .then(function(){ b.disabled=false; });
+});
+dState();
+
+/* ---------- Site settings: edit assets/config.js and publish via Netlify ---------- */
+var NK='hl-mgr-netlify', SITEID='inspiring-bonbon-4f4f1a.netlify.app', NAPI='https://api.netlify.com/api/v1/';
+var cfgText=null;
+var HEADERS_FILE='/assets/heroloop_promo.mp4\n  Access-Control-Allow-Origin: *\n/media/*\n  Access-Control-Allow-Origin: *\n';
+function nState(){ var t=get(NK,''); $('nState').textContent=t?'Bağlı ✓ Kaydet butonu siteyi günceller.':'Henüz bağlı değil. Netlify token\'ını bir kere yapıştır.'; $('cSave').disabled=!t; }
+$('nSave').addEventListener('click',function(){ var t=$('nTok').value.trim(); if(!/^nfp_[A-Za-z0-9]{20,}$/.test(t)){ toast("Bu bir Netlify token'ı değil (nfp_ ile başlar)"); return; } put(NK,t); $('nTok').value=''; nState(); toast('Netlify bağlandı'); });
+$('nForget').addEventListener('click',function(){ put(NK,null); nState(); toast('Token silindi'); });
+nState();
+
+function reFor(key){ return new RegExp('(\\n\\s*'+key+":\\s*)('(?:[^'\\\\]|\\\\.)*'|[0-9.]+)"); }
+function readVal(key){ var m=cfgText&&cfgText.match(reFor(key)); if(!m) return null; var v=m[2]; return v.charAt(0)==="'"?v.slice(1,-1).replace(/\\'/g,"'").replace(/\\\\/g,'\\'):v; }
+function loadCfg(){
+  if(cfgText) return;
+  fetch('/assets/config.js?'+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
+    cfgText=t; document.querySelectorAll('#cfgForm [data-key]').forEach(function(i){ var v=readVal(i.getAttribute('data-key')); i.value=v==null?'':v; if(v==null&&i.getAttribute('data-key')!=='notice'){ i.disabled=true; } });
+  }).catch(function(e){ $('cLog').textContent='Ayarlar okunamadı: '+e.message; });
+}
+function sha1(buf){ return crypto.subtle.digest('SHA-1',buf).then(function(h){ return Array.prototype.map.call(new Uint8Array(h),function(b){return ('0'+b.toString(16)).slice(-2);}).join(''); }); }
+function nf(path,opt){ opt=opt||{}; var h={'Authorization':'Bearer '+get(NK,'')}; if(opt.json){ h['Content-Type']='application/json'; } if(opt.bin){ h['Content-Type']='application/octet-stream'; }
+  return fetch(NAPI+path,{method:opt.method||'GET',headers:h,body:opt.json?JSON.stringify(opt.json):opt.bin}).then(function(r){
+    if(!r.ok) return r.text().then(function(t){ var e=new Error('Netlify '+r.status+(r.status===401?' (token geçersiz)':r.status===403?' (kredi ya da yetki sorunu)':'')+' '+t.slice(0,140)); throw e; });
+    return r.status===204?{}:r.json(); }); }
+function log(t){ $('cLog').textContent+=t+'\n'; }
+$('cSave').addEventListener('click',function(){
+  if(!cfgText){ toast('Ayarlar daha yüklenmedi'); return; }
+  var next=cfgText, changed=[];
+  document.querySelectorAll('#cfgForm [data-key]').forEach(function(i){
+    if(i.disabled) return; var k=i.getAttribute('data-key'), v=i.value.trim(), old=readVal(k);
+    if(i.getAttribute('data-type')==='num'){ if(!/^\d+(\.\d+)?$/.test(v)){ throw toast(k+' bir sayı olmalı'); } if(String(Number(old))===String(Number(v))) return; next=next.replace(reFor(k),'$1'+String(Number(v))); }
+    else { if(v===(old||'')) return; var q="'"+v.replace(/\\/g,'\\\\').replace(/'/g,"\\'")+"'";
+      if(old==null){ next=next.replace(/(\n\s*discordUrl:[^\n]*\n)/,'$1  '+k+': '+q+',\n'); } else { next=next.replace(reFor(k),function(_,a){ return a+q; }); } }
+    changed.push(k);
+  });
+  if(!changed.length){ toast('Değişiklik yok'); return; }
+  var b=$('cSave'); b.disabled=true; $('cLog').textContent=''; log('Değişen: '+changed.join(', '));
+  var body=new TextEncoder().encode(next), map={}, dep;
+  sha1(body).then(function(sha){
+    log('Mevcut site dosyaları alınıyor…');
+    return nf('sites/'+SITEID+'/files?per_page=1000').then(function(files){
+      files.forEach(function(f){ map[f.path||f.id]=f.sha; });
+      var must=['/index.html','/guide.html','/checkout.html','/assets/site.js','/assets/site.css','/manager/index.html','/download/HeroLoop.zip','/media/heroloop_promo_v2.mp4'];
+      var have={}; Object.keys(map).forEach(function(p){ have[p.toLowerCase()]=1; });
+      var miss=must.filter(function(p){ return !have[p.toLowerCase()]; });
+      if(miss.length) throw new Error('Site dosya listesi eksik geldi ('+miss.join(', ')+'), güvenlik için yayın iptal edildi');
+      map['/assets/config.js']=sha;
+      var hb=new TextEncoder().encode(HEADERS_FILE);
+      return (map['/_headers']?Promise.resolve(null):sha1(hb).then(function(hs){ map['/_headers']=hs; return hb; })).then(function(hb2){
+        log(Object.keys(map).length+' dosya. Yeni yayın oluşturuluyor…');
+        return nf('sites/'+SITEID+'/deploys',{method:'POST',json:{files:map}}).then(function(d){ dep=d;
+          var req=d.required||[], ups=[];
+          if(req.indexOf(sha)>=0) ups.push(nf('deploys/'+d.id+'/files/assets/config.js',{method:'PUT',bin:body}));
+          if(hb2&&req.indexOf(map['/_headers'])>=0) ups.push(nf('deploys/'+d.id+'/files/_headers',{method:'PUT',bin:hb2}));
+          log('Yükleniyor ('+ups.length+' dosya)…'); return Promise.all(ups); });
+      });
+    });
+  }).then(function poll(n){ n=typeof n==='number'?n:0; return nf('deploys/'+dep.id).then(function(d){
+      if(d.state==='ready'){ cfgText=next; log('Yayında ✓ heroloop.org güncellendi.'); toast('Site güncellendi'); return; }
+      if(d.state==='error') throw new Error('Netlify yayını hata verdi: '+(d.error_message||''));
+      if(n>40) { log('Hâlâ işleniyor; birkaç dakika içinde yayına girer.'); return; }
+      return new Promise(function(r){ setTimeout(r,1500); }).then(function(){ return poll(n+1); }); }); })
+    .catch(function(e){ log('Hata: '+e.message); toast('Yayınlanamadı'); })
+    .then(function(){ b.disabled=!get(NK,''); });
+});
+})();
+</script>
+</body>
+</html>

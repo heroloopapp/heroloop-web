@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HeroLoop user guide: setup, running and troubleshooting</title>
+<meta name="description" content="How to set up HeroLoop 2.x for Bit Heroes: one page, heroes found by themselves, fishing, Steam and Kongregate, starting from your phone, and troubleshooting.">
+<meta name="theme-color" content="#000000">
+<meta property="og:site_name" content="HeroLoop">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HeroLoop user guide: setup, running and troubleshooting">
+<meta property="og:description" content="How to set up HeroLoop 2.x for Bit Heroes: one page, heroes found by themselves, fishing, Steam and Kongregate, starting from your phone, and troubleshooting.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HeroLoop: press F9 and your Bit Heroes grind plays itself">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HeroLoop user guide: setup, running and troubleshooting">
+<meta name="twitter:description" content="How to set up HeroLoop 2.x for Bit Heroes: one page, heroes found by themselves, fishing, Steam and Kongregate, starting from your phone, and troubleshooting.">
+<meta name="twitter:image" content="assets/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("hl-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span><span data-brand>HeroLoop</span></a>
+    <nav class="links" aria-label="Main"><a href="index.html#watch">Watch</a><a href="index.html#features">Features</a><a href="index.html#phone">Phone</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a><a href="guide.html" aria-current="page">Guide</a></nav>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch theme"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 2a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+    <a class="btn sm" data-buy href="checkout.html">Get HeroLoop</a>
+  </div>
+</header>
+<main id="main" class="page">
+  <div class="wrap">
+    <a class="crumb" href="index.html">Back to HeroLoop</a>
+    <div class="page-head">
+      <h1>User guide</h1>
+      <p>Everything from the first download to fixing a stuck run. HeroLoop 2.x is one page: pick a quest, tick activities, press START. Your heroes are found by themselves.</p>
+    </div>
+    <div class="guide">
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#quick">Quick start</a></li><li><a href="#need">What you need</a></li><li><a href="#install">Download and first run</a></li><li><a href="#app">The HeroLoop page</a></li><li><a href="#run">Start and stop</a></li><li><a href="#cycle">What it plays</a></li><li><a href="#heroes">Your heroes</a></li><li><a href="#fishing">Fishing</a></li><li><a href="#platforms">Steam and Kongregate</a></li><li><a href="#phone">Start from your phone</a></li><li><a href="#new">New in 2.1</a></li><li><a href="#updates">Updates and license</a></li><li><a href="#trouble">Troubleshooting</a></li><li><a href="#support">Support</a></li></ol></nav>
+      <article class="prose">
+        <section class="quick" id="quick" aria-labelledby="quick-h">
+          <h2 id="quick-h">Quick start</h2>
+          <ol class="ol">
+            <li><b>Download HeroLoop.exe</b><p>Use the link in the email you get after purchase.</p></li>
+            <li><b>Run it</b><p>If Windows SmartScreen appears, choose <b>More info</b>, then <b>Run anyway</b>.</p></li>
+            <li><b>Paste your license key</b><p>It&rsquo;s in the same email.</p></li>
+            <li><b>Pick a quest and tick activities</b><p>For each hero, choose a map you&rsquo;ve unlocked and a zone, then tick what it should play.</p></li>
+            <li><b>Open the game and press START</b><p>Leave Bit Heroes on its home screen, fully visible. START or <kbd>F9</kbd> begins, STOP or <kbd>F10</kbd> ends.</p></li>
+          </ol>
+        </section>
+
+        <h2 id="need">What you need</h2>
+        <ul>
+          <li><b>Windows 10 or 11.</b></li>
+          <li><b>Bit Heroes</b> on Steam, or on Kongregate in Chrome. The mobile app is not supported.</li>
+          <li><b>The game in English.</b> HeroLoop looks for the English buttons.</li>
+          <li><b>The game visible on your main monitor</b> while HeroLoop runs. On Steam, the experimental background mode is the exception.</li>
+          <li><b>An internet connection</b> for the license check and the update check.</li>
+          <li><b>A PC you can leave alone.</b> HeroLoop moves your real mouse, so you can&rsquo;t use the mouse for other things while it runs.</li>
+        </ul>
+
+        <h2 id="install">Download and first run</h2>
+        <p>HeroLoop is one file, <code>HeroLoop.exe</code>. There is no installer and nothing else to download.</p>
+        <ol class="ol">
+          <li><b>Download it</b><p>The email you get after purchase has the download link and your license key. Save the file somewhere you&rsquo;ll find it again, such as your Desktop or Documents.</p></li>
+          <li><b>Open it</b><p>Double-click <code>HeroLoop.exe</code>. Windows SmartScreen may say it &ldquo;protected your PC&rdquo;, because HeroLoop is a new app it hasn&rsquo;t seen often. Click <b>More info</b>, then <b>Run anyway</b>. You only need to do this once.</p></li>
+          <li><b>Paste your license key</b><p>Paste the key from your email and confirm. HeroLoop checks it online and remembers it on this PC.</p></li>
+        </ol>
+        <div class="callout warn"><p><b>Only run the file from your license email or this site.</b> Your antivirus may also ask about HeroLoop, because it reads the screen and moves the mouse. That&rsquo;s expected for this kind of tool.</p></div>
+
+        <h2 id="app">The HeroLoop page</h2>
+        <p>Everything is on one page. There are no extra tabs, no pictures to capture and no boxes to draw.</p>
+        <ul>
+          <li><b>Quest map and zone, per hero.</b> Pick a map that hero has unlocked, then the zone. Some maps have fewer zones; the list only shows the ones that exist. During a run HeroLoop opens Quest, goes to your zone, picks Heroic, presses Accept and keeps pressing Rerun until the energy is gone.</li>
+          <li><b>Activities.</b> Tick the activities you want played. Untick any you want to skip, for example PvP.</li>
+          <li><b>START and STOP.</b> The same as <kbd>F9</kbd> and <kbd>F10</kbd>.</li>
+        </ul>
+        <p>While it runs, the page shows what HeroLoop is doing step by step. Put the HeroLoop window beside the game, not on top of it.</p>
+
+        <h2 id="run">Start and stop</h2>
+        <p>Open Bit Heroes and leave it on the home screen (the town with the Quest, PvP and Raid buttons), fully visible on your main monitor. Then:</p>
+        <ul>
+          <li><b>START</b> or <kbd>F9</kbd> starts HeroLoop. <kbd>F9</kbd> works from any window, so you can press it with the game in front.</li>
+          <li><b>STOP</b> or <kbd>F10</kbd> stops it cleanly.</li>
+          <li><b>Emergency stop:</b> move the mouse pointer into the top-left corner of the screen.</li>
+        </ul>
+
+        <h2 id="cycle">What it plays</h2>
+        <p>Each ticked activity runs until its resource is used up. Then HeroLoop goes back to town and starts the next one.</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th scope="col">Activity</th><th scope="col">Runs until</th></tr></thead>
+          <tbody>
+            <tr><td>Quest</td><td>Energy is out</td></tr>
+            <tr><td>PvP</td><td>Tickets are out</td></tr>
+            <tr><td>GvG</td><td>Badges are out</td></tr>
+            <tr><td>World Boss</td><td>Xeals are out</td></tr>
+            <tr><td>Raid</td><td>Shards are out</td></tr>
+            <tr><td>Expedition</td><td>Badges are out</td></tr>
+            <tr><td>Invasion</td><td>Badges are out</td></tr>
+            <tr><td>Trials</td><td>Tokens are out</td></tr>
+            <tr><td>Gauntlet</td><td>Tokens are out</td></tr>
+          </tbody>
+        </table></div>
+        <p><b>Weekly events are detected.</b> If an event isn&rsquo;t in town this week, HeroLoop skips it by itself. You can leave it ticked.</p>
+        <p><b>It never buys anything.</b> When a resource runs out, the game asks &ldquo;Would you like to purchase more?&rdquo;. HeroLoop always presses No and moves on. It never spends gems.</p>
+        <p><b>Dungeons run on AUTO.</b> HeroLoop keeps AUTO on, skips boss and NPC talk boxes, and never presses flee during a fight.</p>
+
+        <h2 id="heroes">Your heroes</h2>
+        <p>There&rsquo;s nothing to set up. The hero shown in the game plays first. When it&rsquo;s out of energy, HeroLoop opens the hero list and plays the next one, then the next, until every hero is done. Hero names are picked up automatically, so you never capture pictures or type names.</p>
+
+        <h2 id="fishing">Fishing</h2>
+        <p>Fishing is included. Tick it and HeroLoop:</p>
+        <ol>
+          <li>opens Fishing and presses Play or Start,</li>
+          <li>casts at the maximum, 40, every time (the timing tunes itself to your PC),</li>
+          <li>hooks the fish on the bite,</li>
+          <li>catches on the green 100% block,</li>
+          <li>clears the trade and junk screens,</li>
+          <li>and stops when your bait runs out.</li>
+        </ol>
+
+        <h2 id="platforms">Steam and Kongregate</h2>
+        <ul>
+          <li><b>Steam:</b> run the game in windowed mode. An experimental <b>background mode</b> lets HeroLoop keep playing while the game window is behind other windows. It&rsquo;s still new; if a run misbehaves, bring the game to the front.</li>
+          <li><b>Kongregate:</b> play in Chrome with the browser zoom at 100% (<kbd>Ctrl</kbd> + <kbd>0</kbd> resets it). Don&rsquo;t move or resize the window during a run.</li>
+        </ul>
+
+        <h2 id="phone">Start from your phone</h2>
+        <p>Any remote desktop app works, such as Chrome Remote Desktop, AnyDesk or TeamViewer. Set it up on your PC and your phone once, then:</p>
+        <ol class="ol">
+          <li><b>Connect from your phone</b><p>Connect to the PC where HeroLoop and the game are open.</p></li>
+          <li><b>Press START</b><p>Tap START in HeroLoop, or send <kbd>F9</kbd> from the app&rsquo;s keyboard.</p></li>
+          <li><b>Disconnect</b><p>HeroLoop keeps playing on the PC.</p></li>
+        </ol>
+        <div class="callout"><p><b>Keep the PC ready.</b> It has to stay on, with the screen unlocked and sleep turned off in Windows power settings. If disconnecting locks the screen, change that setting in your remote desktop app.</p></div>
+
+        <h2 id="new">New in 2.1</h2>
+        <ul>
+          <li><b>Automatic reconnect.</b><span class="tag">New</span> If the game disconnects or freezes, HeroLoop reconnects and carries on.</li>
+          <li><b>Different activities per hero.</b><span class="tag">New</span> Give each hero its own ticked activities, for example PvP on your main only.</li>
+          <li><b>A log file per session.</b><span class="tag">New</span> Every run writes its own log file with the date in its name.</li>
+          <li><b>Launcher.</b><span class="tag">New</span> A small launcher opens your game accounts in one click: your Kongregate Chrome profiles or Steam.</li>
+        </ul>
+
+        <h2 id="updates">Updates and your license</h2>
+        <p>HeroLoop checks for a new version when it opens. When one is ready, click update and it installs itself; your settings and key are kept. <b>After an update, close HeroLoop and open it again</b> so the new version is the one running. Updates are included in your subscription.</p>
+        <p>One license key runs on one PC at a time. Moving to a new PC? Email support and we&rsquo;ll move it for you. If your subscription ends, HeroLoop asks for an active key before it starts again.</p>
+
+        <h2 id="trouble">Troubleshooting</h2>
+        <h3>HeroLoop can&rsquo;t find the game or a button</h3>
+        <ul>
+          <li><b>Keep the game in English.</b> HeroLoop looks for the English buttons.</li>
+          <li><b>Chrome zoom at 100%</b> on Kongregate. Press <kbd>Ctrl</kbd> + <kbd>0</kbd> to reset it.</li>
+          <li><b>Keep the game visible on your main monitor</b>, with nothing covering it (unless you use the Steam background mode).</li>
+          <li><b>Steam: windowed mode.</b> Set it in the game&rsquo;s settings.</li>
+          <li><b>Start from the home screen</b> and close any game popup yourself first.</li>
+        </ul>
+        <h3>Something changed after an update</h3>
+        <p>Close HeroLoop completely and open it again. Most odd behaviour right after an update is the old version still running.</p>
+        <h3>Windows display scaling</h3>
+        <p>Any Windows display scaling (100%, 125%, 150% and so on) is fine. You don&rsquo;t need to change it.</p>
+        <h3>It stops after a while</h3>
+        <p>Turn off sleep in Windows power settings so the screen stays on during long runs. From 2.1 HeroLoop reconnects by itself when the game disconnects or freezes; on older versions, sign in again and press <kbd>F9</kbd>.</p>
+        <h3>F9 or F10 does nothing</h3>
+        <p>Another program may already be using those keys. Close it and restart HeroLoop, or use the START and STOP buttons.</p>
+        <h3>Windows SmartScreen or antivirus blocks it</h3>
+        <p>Choose <b>More info</b>, then <b>Run anyway</b>. If your antivirus quarantined the file, restore it or allow it there, and only for the file from your license email.</p>
+
+        <h2 id="support">Support</h2>
+        <p>Email <a class="mail" data-mail><span class="ph">your support email</span></a> from the address you used at checkout. Tell us what HeroLoop was doing when it went wrong, and attach the debug files:</p>
+        <ol class="ol">
+          <li><b>Open the HeroLoop folder</b><p>Press <kbd>Win</kbd> + <kbd>R</kbd>, type <code>%APPDATA%\HeroLoop</code> and press Enter.</p></li>
+          <li><b>Zip the debug folder</b><p>Right-click the debug folder there, choose <b>Send to</b>, then <b>Compressed (zipped) folder</b>.</p></li>
+          <li><b>Attach the zip to your email</b><p>A screenshot of the HeroLoop window and the game helps too.</p></li>
+        </ol>
+        <div class="callout warn"><p><b>Please read.</b> Automation can be against a game&rsquo;s rules, and the publisher may act against accounts that use it. HeroLoop only takes screenshots and clicks the mouse, but no tool can promise your account is safe. You use HeroLoop at your own risk. See the <a href="terms.html">Terms of Service</a>.</p></div>
+      </article>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span><span data-brand>HeroLoop</span></a>
+      <nav aria-label="Footer"><a href="guide.html">Guide</a><a href="bit-heroes-guides.html">All guides</a><a href="bit-heroes-fishing-bot.html">Fishing bot</a><a href="bit-heroes-bots-2026.html">Bots in 2026</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a></nav>
+      <span>Support: <a class="mail" data-mail><span class="ph">your support email</span></a></span>
+    </div>
+    <p class="disc">&copy; <span data-year>2026</span> <span data-brand>HeroLoop</span>. HeroLoop is an independent tool. It is not affiliated with, endorsed by or sponsored by Kongregate, Juppiomenz or the makers of Bit Heroes. Bit Heroes, Kongregate, Steam, Chrome, AnyDesk and TeamViewer are trademarks of their respective owners. Automating a game may break its terms of service; you use HeroLoop at your own risk.</p>
+  </div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
