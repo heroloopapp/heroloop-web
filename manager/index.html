@@ -262,18 +262,14 @@ textarea:focus{outline:2px solid var(--text);outline-offset:2px}
           <input id="c_discordUrl" data-key="discordUrl" data-type="str">
           <label for="c_supportEmail">Destek e-postası</label>
           <input id="c_supportEmail" data-key="supportEmail" data-type="str">
-          <div class="row" style="margin-top:16px"><button class="btn" id="cSave">Kaydet ve yayınla</button><a class="btn ghost" href="/" target="_blank" rel="noopener">Siteyi aç ↗</a></div>
+          <div class="row" style="margin-top:16px"><button class="btn" id="cSave" disabled title="Claude'a yaz">Kaydet ve yayınla</button><a class="btn ghost" href="/" target="_blank" rel="noopener">Siteyi aç ↗</a></div>
           <div class="log" id="cLog"></div>
         </div>
         <div class="panel form">
-          <h2>Netlify bağlantısı</h2>
-          <p class="hint2" id="nState" style="margin-top:8px"></p>
-          <label for="nTok">Netlify token (bir kere)</label>
-          <input id="nTok" type="password" placeholder="nfp_…" spellcheck="false" autocomplete="off">
-          <div class="row" style="margin-top:10px"><button class="btn ghost xs" id="nSave">Kaydet</button><button class="btn danger xs" id="nForget">Unut</button></div>
-          <p class="hint2">Masaüstündeki HeroLoop\owner_kit\netlify_token.txt dosyasındaki token. Sadece bu tarayıcıda kalır, yalnızca Netlify'a gönderilir. Her yayın Netlify planından birkaç kredi harcar; değişiklikleri toplu kaydet.</p>
+          <h2>Site yayını</h2>
+          <p class="hint2" style="margin-top:8px">Site artık GitHub Pages'te (ücretsiz, kredi yok). Buradaki ayarları değiştirmek için Claude'a yaz: "fiyatı 7.99 yap", "duyuruyu değiştir" gibi. Claude değiştirip yayınlar.</p>
           <div class="links" style="margin-top:16px">
-            <a href="https://app.netlify.com/sites/inspiring-bonbon-4f4f1a/deploys" target="_blank" rel="noopener">Netlify yayın geçmişi ↗</a>
+            <a href="https://github.com/heroloopapp/heroloop-web/deployments" target="_blank" rel="noopener">Site yayın geçmişi (GitHub) ↗</a>
             <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console ↗</a>
             <a href="https://dashboard.stripe.com/products" target="_blank" rel="noopener">Stripe ürün ve fiyatlar ↗</a>
           </div>
@@ -629,7 +625,7 @@ var ul=$('hAuto'); AUTO.forEach(function(a){ var li=document.createElement('li')
 
 var LINKS=[
   ['Satış ve ödeme',[['Stripe ödemeleri','https://dashboard.stripe.com/payments'],['Stripe abonelikleri','https://dashboard.stripe.com/subscriptions'],['Keygen lisansları','https://app.keygen.sh/licenses'],['Make otomasyonu','https://us2.make.com/3484574/scenarios/7119626/logs']]],
-  ['Site',[['heroloop.org',SITE],['Netlify yayınları','https://app.netlify.com/sites/inspiring-bonbon-4f4f1a/deploys'],['Fishing bot sayfası',SITE+'/bit-heroes-fishing-bot.html'],['Bots in 2026 sayfası',SITE+'/bit-heroes-bots-2026.html']]],
+  ['Site',[['heroloop.org',SITE],['Site yayınları (GitHub)','https://github.com/heroloopapp/heroloop-web/deployments'],['Fishing bot sayfası',SITE+'/bit-heroes-fishing-bot.html'],['Bots in 2026 sayfası',SITE+'/bit-heroes-bots-2026.html']]],
   ['Arama motorları',[['Google Search Console','https://search.google.com/search-console?resource_id=https%3A%2F%2Fheroloop.org%2F'],['Bing Webmaster','https://www.bing.com/webmasters/home?siteUrl=https://heroloop.org/'],['GitHub sayfası','https://github.com/heroloopapp/bit-heroes-bot']]],
   ['Sosyal medya',[['X profili','https://x.com/heroloopapp'],['TikTok Studio','https://www.tiktok.com/tiktokstudio/content'],['YouTube Studio','https://studio.youtube.com/'],['Discord sunucusu',DISCORD]]],
   ['Forumlar',[['EpicNPC ilanı','https://www.epicnpc.com/threads/heroloop-bit-heroes-bot-raids-quests-pvp-fishing-9-99-usd-a-week.3268591/'],['ElitePvPers bölümü','https://www.elitepvpers.com/forum/browsergames-trading/'],['MPGH','https://www.mpgh.net/forum/']]]
@@ -694,9 +690,7 @@ dState();
 var NK='hl-mgr-netlify', SITEID='inspiring-bonbon-4f4f1a.netlify.app', NAPI='https://api.netlify.com/api/v1/';
 var cfgText=null;
 var HEADERS_FILE='/assets/heroloop_promo.mp4\n  Access-Control-Allow-Origin: *\n/media/*\n  Access-Control-Allow-Origin: *\n';
-function nState(){ var t=get(NK,''); $('nState').textContent=t?'Bağlı ✓ Kaydet butonu siteyi günceller.':'Henüz bağlı değil. Netlify token\'ını bir kere yapıştır.'; $('cSave').disabled=!t; }
-$('nSave').addEventListener('click',function(){ var t=$('nTok').value.trim(); if(!/^nfp_[A-Za-z0-9]{20,}$/.test(t)){ toast("Bu bir Netlify token'ı değil (nfp_ ile başlar)"); return; } put(NK,t); $('nTok').value=''; nState(); toast('Netlify bağlandı'); });
-$('nForget').addEventListener('click',function(){ put(NK,null); nState(); toast('Token silindi'); });
+function nState(){ $('cSave').disabled=true; }
 nState();
 
 function reFor(key){ return new RegExp('(\\n\\s*'+key+":\\s*)('(?:[^'\\\\]|\\\\.)*'|[0-9.]+)"); }
