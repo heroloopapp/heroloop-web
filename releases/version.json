@@ -1,0 +1,8 @@
+{
+  "version": "2.1.26",
+  "url": "https://heroloop.org/releases/HeroLoop-2.1.26-update.zip",
+  "sha256": "aafbf36fa37ab0f71d81e4daa778b243f897ac90f89bdd2a494f4a8ed4731bf9",
+  "notes": "Closes the NEWS window also right after a game restart or login error. PvP/GvG: YES on 'team not full'. Free 3-day trial.",
+  "exe_url": "https://heroloop.org/releases/HeroLoop-2.1.26.exe",
+  "exe_sha256": "a705092f0df01764062ea6600f688a5ba74f081f2b38a08a25ed8a4bdc5f9e30"
+}

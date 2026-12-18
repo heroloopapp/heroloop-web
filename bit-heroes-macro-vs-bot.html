@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bit Heroes Macro vs Bot: What Is the Difference?</title>
+<meta name="description" content="Macro or bot for Bit Heroes? How record-and-replay macros, AutoHotkey scripts and screen-reading bots differ, where each breaks, and the honest risks of both.">
+<link rel="canonical" href="https://heroloop.org/bit-heroes-macro-vs-bot.html">
+<meta name="theme-color" content="#000000">
+<meta property="og:site_name" content="HeroLoop">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bit Heroes Macro vs Bot: What Is the Difference?">
+<meta property="og:description" content="Macro or bot for Bit Heroes? How record-and-replay macros, AutoHotkey scripts and screen-reading bots differ, where each breaks, and the honest risks of both.">
+<meta property="og:image" content="https://heroloop.org/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HeroLoop: press F9 and your Bit Heroes grind plays itself">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bit Heroes Macro vs Bot: What Is the Difference?">
+<meta name="twitter:description" content="Macro or bot for Bit Heroes? How record-and-replay macros, AutoHotkey scripts and screen-reading bots differ, where each breaks, and the honest risks of both.">
+<meta name="twitter:image" content="https://heroloop.org/assets/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("hl-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between a macro and a bot in Bit Heroes?", "acceptedAnswer": {"@type": "Answer", "text": "A macro replays fixed clicks without checking the screen. A bot looks at the screen first and decides what to click, so it can react to pop-ups and loading times."}}, {"@type": "Question", "name": "Does Bit Heroes have a built-in auto mode?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The battle screen has an AUTO button that fights for you, but it does not start the next dungeon, raid or PvP match when the run ends."}}, {"@type": "Question", "name": "Is a macro safer than a bot for Bit Heroes?", "acceptedAnswer": {"@type": "Answer", "text": "Not by definition. Both send input you did not make by hand, and Bit Heroes' terms may not allow automation of any kind. No macro or bot can promise your account is safe."}}, {"@type": "Question", "name": "Can I write my own Bit Heroes macro with AutoHotkey?", "acceptedAnswer": {"@type": "Answer", "text": "AutoHotkey is a free Windows scripting tool. A useful script has to check the screen, which turns it into a small bot that you maintain yourself."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span><span data-brand>HeroLoop</span></a>
+    <nav class="links" aria-label="Main"><a href="index.html#watch">Watch</a><a href="index.html#features">Features</a><a href="index.html#phone">Phone</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a><a href="guide.html">Guide</a></nav>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch theme"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 2a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+    <a class="btn sm" data-buy href="checkout.html">Get HeroLoop</a>
+  </div>
+</header>
+<main id="main" class="page">
+  <div class="wrap">
+    <a class="crumb" href="bit-heroes-guides.html">All Bit Heroes guides</a>
+    <div class="page-head">
+      <h1>Bit Heroes macro vs bot: what is the difference?</h1>
+      <p>&ldquo;Macro&rdquo; and &ldquo;bot&rdquo; are often used as if they meant the same thing. Here is how each works in Bit Heroes, where each breaks, and what neither changes about the risk.</p>
+    </div>
+    <article class="prose">
+      <p><i>Disclosure: we make HeroLoop, which is a bot. Quotes come from the tools&rsquo; own public pages, checked December 2026.</i></p>
+
+      <h2>Three kinds of &ldquo;auto&rdquo; in Bit Heroes</h2>
+      <ul>
+        <li><b>The in-game AUTO button.</b> Built into the battle screen, it fights for you but stops when the run ends.</li>
+        <li><b>A macro.</b> Clicks and key presses in a fixed order, often recorded once and replayed in a loop, without looking at the game.</li>
+        <li><b>A bot.</b> Looks at the screen first, recognises where it is (town, a fight, a pop-up, an empty energy bar) and then decides what to click.</li>
+      </ul>
+      <p>The <a href="bit-heroes-auto-quest.html">auto quest guide</a> covers what the AUTO button does and does not do.</p>
+
+      <h2>How a macro works</h2>
+      <p>A classic macro is &ldquo;click here, wait three seconds, click there, repeat&rdquo;. Record-and-replay tools capture your mouse and keyboard and play them back. Scripting tools such as AutoHotkey, a free Windows automation language, let you write the steps yourself.</p>
+      <p>Macros are simple to make, but they are blind. If a loading screen takes longer than usual, a daily reward window pops up, a fight is lost instead of won, or your energy runs out, the macro keeps clicking the same spots anyway.</p>
+      <p>Community tools often call themselves macros even when they do more. One free Bit Heroes project on GitHub describes itself like this: &ldquo;This bot is a macro, so it performs the various operations by having the screen free with the game and the script open.&rdquo; What matters is whether a tool looks before it clicks.</p>
+
+      <h2>How a bot works</h2>
+      <p>A bot adds eyes. It takes screenshots of the game window, matches what it sees against known images (buttons, icons, result screens) and only then clicks. The instructions for BumbleBot, a community Bit Heroes bot, put it plainly: &ldquo;BumbleBot uses image matching to operate. If it doesn&rsquo;t recognize images on your screen, it won&rsquo;t work.&rdquo;</p>
+      <p>Because a bot knows where it is, it can close a pop-up, wait for a slow load or notice that energy is gone. The trade-off is that it depends on the game looking the way it expects, so screen-reading tools come with setup rules. BumbleBot, for example, asks for browser and Windows display zoom at 100% and says it works best with one monitor. And when a game update moves buttons, a bot needs updating too; an unmaintained one slowly stops working, as happened with <a href="bhbot-alternative.html">BHBot and its Unity fork</a>.</p>
+
+      <h2>Side by side</h2>
+      <ul>
+        <li><b>Setup:</b> a macro is quick to record; a bot needs the right zoom and display settings, and sometimes a set game language, for its image matching.</li>
+        <li><b>Pop-ups and surprises:</b> a macro clicks through them blindly; a bot can recognise and close them.</li>
+        <li><b>Running out of energy:</b> a macro keeps going; a bot can see it and switch to another activity or stop.</li>
+        <li><b>Game updates:</b> both can break. A recorded macro has to be re-recorded; a bot needs its images updated by whoever maintains it.</li>
+      </ul>
+
+      <h2>Is a macro safer than a bot?</h2>
+      <p>Not by definition. From the game&rsquo;s point of view, both send input that you did not make by hand, and automating Bit Heroes may break its terms of service whichever kind of tool you use. The publisher can act against accounts that use it, and no tool, macro or bot, HeroLoop included, can promise your account is safe. If that risk is not acceptable to you, the in-game AUTO button is the option that comes with the game.</p>
+
+      <h2>Where HeroLoop fits</h2>
+      <p><a href="https://heroloop.org">HeroLoop</a> is a bot, not a macro. It is a Windows 10/11 app for Bit Heroes on Steam, or on Kongregate in Chrome. It reads the screen and clicks like a player: it does not read the game&rsquo;s memory, does not touch game files and never asks for your login. It plays Quest, PvP, GvG, World Boss, Raid, Expedition, Invasion, Trials, Gauntlet and Fishing, switches heroes when one runs out of energy, and never spends gems. F9 starts it and F10 stops it. It costs $9.99 per week, you can cancel any time, and there is a 7-day refund.</p>
+
+      <h2>Questions</h2>
+      <h3>What is the difference between a macro and a bot in Bit Heroes?</h3>
+      <p>A macro replays fixed clicks without checking the screen. A bot looks at the screen first and decides what to click, so it can react to pop-ups and loading times.</p>
+      <h3>Does Bit Heroes have a built-in auto mode?</h3>
+      <p>Yes. The battle screen has an AUTO button that fights for you, but it does not start the next dungeon, raid or PvP match when the run ends.</p>
+      <h3>Is a macro safer than a bot for Bit Heroes?</h3>
+      <p>Not by definition. Both send input you did not make by hand, and Bit Heroes&#x27; terms may not allow automation of any kind. No macro or bot can promise your account is safe.</p>
+      <h3>Can I write my own Bit Heroes macro with AutoHotkey?</h3>
+      <p>AutoHotkey is a free Windows scripting tool. A useful script has to check the screen, which turns it into a small bot that you maintain yourself.</p>
+
+      <div class="callout"><p><b>$9.99 per week, cancel any time.</b> If we can&rsquo;t get HeroLoop running on your PC, you get your money back within 7 days. <a href="checkout.html" data-buy>Get HeroLoop</a></p></div>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span><span data-brand>HeroLoop</span></a>
+      <nav aria-label="Footer"><a href="guide.html">Guide</a><a href="bit-heroes-guides.html">All guides</a><a href="bit-heroes-fishing-bot.html">Fishing bot</a><a href="bit-heroes-bots-2026.html">Bots in 2026</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a></nav>
+      <span>Support: <a class="mail" data-mail><span class="ph">your support email</span></a></span>
+    </div>
+    <p class="disc">&copy; <span data-year>2026</span> <span data-brand>HeroLoop</span>. HeroLoop is an independent tool. It is not affiliated with, endorsed by or sponsored by Kongregate, Juppiomenz or the makers of Bit Heroes. Bit Heroes, Kongregate, Steam, Chrome, AnyDesk and TeamViewer are trademarks of their respective owners. Automating a game may break its terms of service; you use HeroLoop at your own risk.</p>
+  </div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
