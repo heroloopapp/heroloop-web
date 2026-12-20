@@ -49,7 +49,7 @@
       <p>&ldquo;Macro&rdquo; and &ldquo;bot&rdquo; are often used as if they meant the same thing. Here is how each works in Bit Heroes, where each breaks, and what neither changes about the risk.</p>
     </div>
     <article class="prose">
-      <p><i>Disclosure: we make HeroLoop, which is a bot. Quotes come from the tools&rsquo; own public pages, checked December 2026.</i></p>
+      <p><i>Disclosure: we make HeroLoop, which is a bot. Quotes come from the tools&rsquo; own public pages and the AutoHotkey documentation, checked December 2026.</i></p>
 
       <h2>Three kinds of &ldquo;auto&rdquo; in Bit Heroes</h2>
       <ul>
@@ -74,6 +74,31 @@
         <li><b>Pop-ups and surprises:</b> a macro clicks through them blindly; a bot can recognise and close them.</li>
         <li><b>Running out of energy:</b> a macro keeps going; a bot can see it and switch to another activity or stop.</li>
         <li><b>Game updates:</b> both can break. A recorded macro has to be re-recorded; a bot needs its images updated by whoever maintains it.</li>
+      </ul>
+
+      <h2>Why screen-matching is fussy about your display</h2>
+      <p>Most do-it-yourself bots for Windows start with AutoHotkey. Its two basic &ldquo;eyes&rdquo; are PixelGetColor, which reads the colour of one pixel at a given spot, and ImageSearch, which searches a region of the screen for a saved picture of a button or icon. The AutoHotkey documentation is strict about what counts as a match: the image on screen &ldquo;must be the same size&rdquo; as the saved image file, and results can vary with the display adapter&rsquo;s colour depth. An option called <code>*n</code> allows a little colour variation, but not a change in size.</p>
+      <p>That explains most of the setup rules you see in Bit Heroes tools. If Windows display scaling, browser zoom or the game window size changes, every button is drawn at a different size and the saved pictures no longer fit. The archived BHBot wiki lists a familiar example: the bot getting stuck after finding the game is &ldquo;usually caused by having a resolution above 1920x1200, or DPI scaling above 100%&rdquo;. The same wiki asks you to turn off notifications, because &ldquo;they block the bot from reading resource values&rdquo;. A pure macro has the same problem in a worse form: it does not even notice that something is covering the button.</p>
+      <p>Coordinates are another trap. By default, AutoHotkey measures positions relative to the active window, so a macro recorded with the game in one spot can click empty space after you move or resize the window, or after another window takes focus.</p>
+
+      <h2>What a home-made bot has to handle</h2>
+      <p>If you want to build your own with AutoHotkey or a similar tool, this is roughly the list of screens and states it needs to recognise before it is more useful than the AUTO button:</p>
+      <ul>
+        <li>Where it is: town, the zone map, a dungeon, a fight, a result screen.</li>
+        <li>Pop-ups: daily rewards, offers and connection messages, each with its own close button.</li>
+        <li>Energy and tickets: whether there is enough left to start another run (the <a href="bit-heroes-energy-guide.html">energy guide</a> explains how each refills).</li>
+        <li>Wins and losses: a lost fight leads to different screens than a won one.</li>
+        <li>Anything that costs gems: a careless click on the wrong prompt can spend premium currency, so a safe script has to check before confirming.</li>
+      </ul>
+      <p>Each of these needs saved images, and each breaks a little whenever the game&rsquo;s look changes. That upkeep is why community projects tend to fade: the BHBot repository was archived in January 2021, and the author of one Bit Heroes fishing bot on GitHub writes that the program &ldquo;is no longer in development&rdquo;.</p>
+
+      <h2>Questions to ask before you pick a tool</h2>
+      <ul>
+        <li>Does it look at the screen before it clicks, or just replay positions?</li>
+        <li>What display, zoom and window settings does it need?</li>
+        <li>Who updates it when the game changes, and when was the last update?</li>
+        <li>Does it ask for your login, read game memory or change game files? A tool that only sees the screen needs none of these.</li>
+        <li>Can it ever spend gems?</li>
       </ul>
 
       <h2>Is a macro safer than a bot?</h2>
