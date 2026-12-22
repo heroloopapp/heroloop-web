@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
 <script>try{var t=localStorage.getItem("hl-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
@@ -46,13 +46,34 @@
       <h1>Get HeroLoop</h1>
       <p>Check your order, then continue to the secure payment page.</p>
     </div>
-    <div class="two">
+    <div class="two co">
       <section class="panel" aria-labelledby="oh">
         <h2 id="oh">Your order</h2>
         <div class="order">
           <div class="ln"><span><b><span data-brand>HeroLoop</span> weekly</b><small>Billed every <span data-period>week</span> until you cancel</small></span><span class="amt" data-price-exact>$4.99</span></div>
           <div class="ln tot"><span><b>Due today</b><small>Any sales tax is shown on the payment page</small></span><span class="amt" data-price-exact>$4.99</span></div>
         </div>
+      </section>
+
+      <section class="panel" aria-labelledby="bh">
+        <h2 id="bh">Payment</h2>
+        <label class="consent" for="agree">
+          <input type="checkbox" id="agree">
+          <span>I agree to the <a href="terms.html">Terms</a>, the <a href="privacy.html">Privacy Policy</a> and the <a href="refund.html">Refund Policy</a>. I understand HeroLoop is an independent tool, that automating a game may be against its rules, and that I use it at my own risk.</span>
+        </label>
+        <a class="btn block" id="pay" data-buy href="#" role="button" aria-disabled="true">Continue to payment</a>
+        <p class="notice" id="payNote" role="status" hidden></p>
+        <p class="fine">Secure checkout by Stripe. Cancel anytime from the <a class="nolink" data-manage>customer portal</a>; you keep access until the end of the week you paid for.</p>
+        <noscript><p class="notice">Please turn on JavaScript to continue to payment.</p></noscript>
+        <h3>What happens next</h3>
+        <ol class="ol">
+          <li><b>Pay securely with Stripe</b><p>Card, Apple Pay and other methods, depending on your country. This site never sees your payment details.</p></li>
+          <li><b>Check your email</b><p>Your license key and the HeroLoop.exe download are emailed to you after purchase.</p></li>
+          <li><b>Set up in a minute</b><p>Paste your key, pick your quest and press START or <kbd>F9</kbd>. Your heroes are found by themselves. The confirmation page walks you through it.</p></li>
+        </ol>
+      </section>
+
+      <section class="panel" aria-label="What you get and what you need">
         <h3>Included</h3>
         <ul class="inc" data-included>
           <li>HeroLoop for Windows 10 and 11: one file, nothing to install</li>
@@ -70,23 +91,6 @@
           <li><b>The game visible on your main monitor</b> while HeroLoop runs, unless you use the experimental Steam background mode.</li>
           <li><b>A PC you can leave alone</b>, since HeroLoop moves the mouse.</li>
         </ul>
-      </section>
-
-      <section class="panel" aria-labelledby="bh">
-        <h2 id="bh">What happens next</h2>
-        <ol class="ol">
-          <li><b>Pay securely with Stripe</b><p>Card, Apple Pay or Google Pay. This site never sees your payment details.</p></li>
-          <li><b>Check your email</b><p>Your license key and the HeroLoop.exe download are emailed to you after purchase.</p></li>
-          <li><b>Set up in a minute</b><p>Paste your key, pick your quest and press START or <kbd>F9</kbd>. Your heroes are found by themselves. The confirmation page walks you through it.</p></li>
-        </ol>
-        <label class="consent" for="agree">
-          <input type="checkbox" id="agree">
-          <span>I agree to the <a href="terms.html">Terms</a>, the <a href="privacy.html">Privacy Policy</a> and the <a href="refund.html">Refund Policy</a>. I understand HeroLoop is an independent tool, that automating a game may be against its rules, and that I use it at my own risk.</span>
-        </label>
-        <a class="btn block" id="pay" data-buy href="#" role="button" aria-disabled="true">Continue to payment</a>
-        <p class="notice" id="payNote" role="status" hidden></p>
-        <p class="fine">Secure checkout by Stripe. Cancel anytime from the <a class="nolink" data-manage>customer portal</a>; you keep access until the end of the week you paid for.</p>
-        <noscript><p class="notice">Please turn on JavaScript to continue to payment.</p></noscript>
       </section>
     </div>
   </div>
