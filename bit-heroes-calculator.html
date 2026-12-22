@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bit Heroes Calculator: Energy, Xeals and Familiar Chances</title>
+<meta name="description" content="Free Bit Heroes calculator: see when your energy, Xeals, badges and tickets are full, and your real chance of persuading a familiar with gold.">
+<link rel="canonical" href="https://heroloop.org/bit-heroes-calculator.html">
+<meta name="theme-color" content="#000000">
+<meta property="og:site_name" content="HeroLoop">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bit Heroes Calculator: Energy, Xeals and Familiar Chances">
+<meta property="og:description" content="Free Bit Heroes calculator: see when your energy, Xeals, badges and tickets are full, and your real chance of persuading a familiar with gold.">
+<meta property="og:image" content="https://heroloop.org/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HeroLoop: press F9 and your Bit Heroes grind plays itself">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bit Heroes Calculator: Energy, Xeals and Familiar Chances">
+<meta name="twitter:description" content="Free Bit Heroes calculator: see when your energy, Xeals, badges and tickets are full, and your real chance of persuading a familiar with gold.">
+<meta name="twitter:image" content="https://heroloop.org/assets/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("hl-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does it take to refill energy in Bit Heroes?", "acceptedAnswer": {"@type": "Answer", "text": "Players time it at 1 energy every 4 minutes. That is 15 an hour, 360 a day, and about 6 hours 40 minutes for 100 energy."}}, {"@type": "Question", "name": "How many tries does a legendary familiar need?", "acceptedAnswer": {"@type": "Answer", "text": "With the 10% success rate that players report, 7 tries give you about a 52% chance and 22 tries about 90%. Each try is listed at 8,000 gold in player guides."}}, {"@type": "Question", "name": "How fast do Xeals come back?", "acceptedAnswer": {"@type": "Answer", "text": "One Xeal every 45 minutes, according to official update notes from July 2020. The cap starts at 5, so an empty counter is full after 3 hours 45 minutes."}}, {"@type": "Question", "name": "Is this calculator official?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a free tool made by HeroLoop. It is not affiliated with Kongregate or the makers of Bit Heroes."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span><span data-brand>HeroLoop</span></a>
+    <nav class="links" aria-label="Main"><a href="index.html#watch">Watch</a><a href="index.html#features">Features</a><a href="index.html#phone">Phone</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a><a href="guide.html">Guide</a></nav>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch theme"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 2a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+    <a class="btn sm" data-buy href="checkout.html">Get HeroLoop</a>
+  </div>
+</header>
+<main id="main" class="page">
+  <div class="wrap">
+    <a class="crumb" href="bit-heroes-guides.html">All Bit Heroes guides</a>
+    <div class="page-head">
+      <h1>Bit Heroes calculator</h1>
+      <p>See when your energy and tickets are full, and what your chances with a familiar really are. Free, no sign-up.</p>
+    </div>
+    <article class="prose">
+      <style>
+        .calc{padding:22px;border-radius:var(--r-md);background:var(--panel);margin:18px 0 34px}
+        .calc .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+        .calc label{display:block;font-size:14px;font-weight:600;color:var(--muted);min-width:0}
+        .calc input,.calc select{display:block;width:100%;height:48px;margin-top:6px;padding:0 12px;border:1px solid var(--line-2);border-radius:12px;background:var(--panel-2);color:var(--text);font:600 18px/1 var(--sans)}
+        .calc output{display:block;margin-top:18px;font-size:17px;line-height:1.55;color:var(--muted)}
+        .calc output b{color:var(--text)}
+        .calc output .big{display:block;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:var(--text);margin-bottom:6px;font-variant-numeric:tabular-nums}
+      </style>
+      <h2 id="energy">Energy calculator</h2>
+      <p>Players time energy at 1 point every 4 minutes. Type what your energy bar shows now.</p>
+      <div class="calc" id="c1">
+        <div class="f"><label>Energy now<input id="e1" type="number" inputmode="numeric" min="0" max="9999" value="20"></label><label>Maximum<input id="e2" type="number" inputmode="numeric" min="1" max="9999" value="100"></label></div>
+        <output id="o1" for="e1 e2" aria-live="polite"></output>
+      </div>
+
+      <h2 id="tickets">Xeal, badge and ticket calculator</h2>
+      <p>Xeals (World Boss) and GvG badges come back at 1 every 45 minutes, according to official update notes from 2020. The community wiki lists the same time for PvP tickets.</p>
+      <div class="calc" id="c2">
+        <div class="f"><label>You have now<input id="t1" type="number" inputmode="numeric" min="0" max="99" value="1"></label><label>Maximum<input id="t2" type="number" inputmode="numeric" min="1" max="99" value="5"></label></div>
+        <output id="o2" for="t1 t2" aria-live="polite"></output>
+      </div>
+
+      <h2 id="persuade">Familiar persuade calculator</h2>
+      <p>Persuading with gold can fail. This shows your chance of getting the familiar at least once, using the success rates and prices that players report.</p>
+      <div class="calc" id="c3">
+        <div class="f"><label>Rarity<select id="p1"><option value="0">Common</option><option value="1">Rare</option><option value="2">Epic</option><option value="3" selected>Legendary</option></select></label><label>Offers you persuade<input id="p2" type="number" inputmode="numeric" min="1" max="999" value="5"></label></div>
+        <output id="o3" for="p1 p2" aria-live="polite"></output>
+      </div>
+
+      <h2>How the numbers work</h2>
+      <ul>
+        <li><b>Energy:</b> 1 every 4 minutes is 15 an hour and 360 a day. Dungeon prices are 10 for Normal, 20 for Hard and 30 for Heroic. More in the <a href="bit-heroes-energy-guide.html">energy and tickets guide</a>.</li>
+        <li><b>Persuade rates:</b> about 40% common, 20% rare, 15% epic and 10% legendary. These are player reports, not official numbers. Each offer is treated as a separate try.</li>
+        <li><b>Persuade prices:</b> 1,000, 2,000, 4,000 and 8,000 gold per try, from a player guide. Bribing with gems always works. More in the <a href="bit-heroes-familiars-guide.html">familiars guide</a>.</li>
+        <li><b>Check your game:</b> an update can change any of these. If your own timer shows something else, trust the timer.</li>
+      </ul>
+      <script>
+      (function(){
+        var $=function(i){return document.getElementById(i)};
+        function n(i,lo,hi){var v=parseInt($(i).value,10);return isNaN(v)?lo:Math.min(hi,Math.max(lo,v))}
+        function dur(m){var h=Math.floor(m/60),r=m%60;return (h?h+' h ':'')+(r||!h?r+' min':'').trim()}
+        function clock(m){var d=new Date(Date.now()+m*60000),t=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),a=new Date();a.setHours(0,0,0,0);var b=new Date(d);b.setHours(0,0,0,0);var k=Math.round((b-a)/864e5);return t+(k===0?' today':k===1?' tomorrow':' in '+k+' days')}
+        function runs(e){return Math.floor(e/10)+' Normal, '+Math.floor(e/20)+' Hard or '+Math.floor(e/30)+' Heroic'}
+        function f1(){var a=n('e1',0,9999),b=n('e2',1,9999);
+          if(a>=b){$('o1').innerHTML='<span class="big">Full. Play now.</span>At the cap you earn no new energy. You have enough for <b>'+runs(a)+'</b> runs.';return}
+          var m=(b-a)*4;$('o1').innerHTML='<span class="big">Full in up to '+dur(m)+'</span>That is around <b>'+clock(m)+'</b>. Right now you can play <b>'+runs(a)+'</b> runs, and with a full bar <b>'+runs(b)+'</b>.'}
+        function f2(){var a=n('t1',0,99),b=n('t2',1,99);
+          if(a>=b){$('o2').innerHTML='<span class="big">Full. Use one now.</span>Nothing refills while the counter is at its maximum.';return}
+          var m=(b-a)*45;$('o2').innerHTML='<span class="big">Full in up to '+dur(m)+'</span>That is around <b>'+clock(m)+'</b>. If you never sit at the maximum you get up to <b>32 a day</b>.'}
+        var R=[.4,.2,.15,.1],G=[1000,2000,4000,8000];
+        function f3(){var i=+$('p1').value,k=n('p2',1,999),p=1-Math.pow(1-R[i],k),need=Math.ceil(Math.log(.1)/Math.log(1-R[i]));
+          var t=p>.999?'over 99.9':(p*100).toFixed(p*100<10?1:0);
+          $('o3').innerHTML='<span class="big">'+t+'% chance</span>of getting it at least once in <b>'+k+(k===1?' try':' tries')+'</b>. Paying for every try costs up to <b>'+(k*G[i]).toLocaleString('en-US')+' gold</b>. For a 90% chance, plan for <b>'+need+' tries</b> and up to <b>'+(need*G[i]).toLocaleString('en-US')+' gold</b>.'}
+        [['e1',f1],['e2',f1],['t1',f2],['t2',f2],['p1',f3],['p2',f3]].forEach(function(x){$(x[0]).addEventListener('input',x[1])});
+        f1();f2();f3();
+      })();
+      </script>
+
+      <h2>Questions</h2>
+      <h3>How long does it take to refill energy in Bit Heroes?</h3>
+      <p>Players time it at 1 energy every 4 minutes. That is 15 an hour, 360 a day, and about 6 hours 40 minutes for 100 energy.</p>
+      <h3>How many tries does a legendary familiar need?</h3>
+      <p>With the 10% success rate that players report, 7 tries give you about a 52% chance and 22 tries about 90%. Each try is listed at 8,000 gold in player guides.</p>
+      <h3>How fast do Xeals come back?</h3>
+      <p>One Xeal every 45 minutes, according to official update notes from July 2020. The cap starts at 5, so an empty counter is full after 3 hours 45 minutes.</p>
+      <h3>Is this calculator official?</h3>
+      <p>No. It is a free tool made by HeroLoop. It is not affiliated with Kongregate or the makers of Bit Heroes.</p>
+
+      <div class="callout"><p>Prefer not to count timers? HeroLoop is our Windows bot that spends energy, tickets and badges for you. Automation can break a game&rsquo;s rules, so it is at your own risk.</p></div>
+      <div class="callout"><p><b>$4.99 per week, cancel any time.</b> If we can&rsquo;t get HeroLoop running on your PC, you get your money back within 7 days. <a href="checkout.html" data-buy>Get HeroLoop</a></p></div>
+      <h2 id="related">Related guides</h2>
+      <ul>
+        <li><a href="bit-heroes-energy-guide.html">Energy and tickets: refill times</a></li>
+        <li><a href="bit-heroes-familiars-guide.html">Familiars: catching and fusing</a></li>
+        <li><a href="bit-heroes-gold-farming.html">Gold farming</a></li>
+        <li><a href="bit-heroes-heroic-vs-normal.html">Heroic vs Normal: which to run</a></li>
+        <li><a href="bit-heroes-world-boss-guide.html">World Boss guide</a></li>
+      </ul>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span><span data-brand>HeroLoop</span></a>
+      <nav aria-label="Footer"><a href="guide.html">Guide</a><a href="bit-heroes-guides.html">All guides</a><a href="bit-heroes-fishing-bot.html">Fishing bot</a><a href="bit-heroes-bots-2026.html">Bots in 2026</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a></nav>
+      <span>Support: <a class="mail" data-mail><span class="ph">your support email</span></a></span>
+    </div>
+    <p class="disc">&copy; <span data-year>2026</span> <span data-brand>HeroLoop</span>. HeroLoop is an independent tool. It is not affiliated with, endorsed by or sponsored by Kongregate, Juppiomenz or the makers of Bit Heroes. Bit Heroes, Kongregate, Steam, Chrome, AnyDesk and TeamViewer are trademarks of their respective owners. Automating a game may break its terms of service; you use HeroLoop at your own risk.</p>
+  </div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
