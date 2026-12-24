@@ -43,7 +43,7 @@ window.HEROLOOP_CONFIG = {
 
   /* ---- who you are (used on the Terms, Privacy and Refund pages) ------------- */
   supportEmail: 'Limozzy1@gmail.com',
-  legalName: 'Ozan Keles',           // your name or your company's legal name
+  legalName: 'HeroLoop',             // business name shown on the legal pages
   jurisdiction: 'the State of New Jersey, USA',        // e.g. the State of New York, USA
 
   /* ---- policy --------------------------------------------------------------- */
