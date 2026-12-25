@@ -1,7 +1,5 @@
 {
   "version": "2.1.27",
-  "url": "https://heroloop.org/releases/HeroLoop-2.1.27-update.zip",
-  "sha256": "8dd786af0bbd9da3add9520254460b89f02f7620f6391f97e1228c5338d9a344",
   "notes": "New price $4.99/week. Closes the weekly NEWS window. PvP/GvG: YES on 'team not full'.",
   "exe_url": "https://heroloop.org/releases/HeroLoop-2.1.27.exe",
   "exe_sha256": "401c32c258effce3f77769e56fddb6124ed13b4fb646035b6dd3517814c8ff52"
