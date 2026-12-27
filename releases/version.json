@@ -1,6 +1,6 @@
 {
-  "version": "2.1.28",
-  "notes": "Maintenance update.",
-  "exe_url": "https://heroloop.org/releases/HeroLoop-2.1.28.exe",
-  "exe_sha256": "d1fc08a65f8dc285e38bda381cc8b7c07fe4338a3e4850b113a89cd936e3a4dd"
+  "version": "2.1.29",
+  "notes": "Adds the Battle Bards! expedition.",
+  "exe_url": "https://heroloop.org/releases/HeroLoop-2.1.29.exe",
+  "exe_sha256": "199384dd4c105799003e566f2cd77d032a39a3868e4e67243e3a0656c379d549"
 }
