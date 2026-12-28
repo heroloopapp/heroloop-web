@@ -1,6 +1,6 @@
 {
-  "version": "2.1.29",
-  "notes": "Adds the Battle Bards! expedition.",
-  "exe_url": "https://heroloop.org/releases/HeroLoop-2.1.29.exe",
-  "exe_sha256": "199384dd4c105799003e566f2cd77d032a39a3868e4e67243e3a0656c379d549"
+  "version": "2.1.30",
+  "notes": "Answers the guild question in expeditions. Finds the Raid icon on any town background.",
+  "exe_url": "https://heroloop.org/releases/HeroLoop-2.1.30.exe",
+  "exe_sha256": "ab3050cad89a3ad53afadc548976985c72ce8140d9dcf42a45e5b8ef14aef124"
 }
