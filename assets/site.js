@@ -110,10 +110,40 @@ if(C.notice){
   document.body.insertBefore(nb, document.body.firstChild);
 }
 
-/* ---------- promo video: no autoplay for reduced motion ---------- */
-$$('video[data-promo]').forEach(function(v){
-  if(RM){ v.removeAttribute('autoplay'); try { v.pause(); } catch(e){} }
+/* ---------- videos: play only while on screen, never for reduced motion ----------
+   Once a visitor pauses a video, it stays paused. */
+$$('video[data-inview]').forEach(function(v){
+  if(RM || !('IntersectionObserver' in window)) return;
+  var ours = false, off = false;
+  v.addEventListener('pause', function(){ if(!ours && !v.ended) off = true; ours = false; });
+  v.addEventListener('play', function(){ off = false; });
+  new IntersectionObserver(function(e){
+    if(e[e.length - 1].isIntersecting){ if(!off && v.paused){ var p = v.play(); if(p) p.catch(function(){}); } }
+    else if(!v.paused){ ours = true; v.pause(); }
+  }, {threshold: 0.4}).observe(v);
 });
+
+/* ---------- hero video: pause button ---------- */
+var hv = $('#heroVid'), hp = $('#heroPause');
+if(hv && hp){
+  var hpSync = function(){ hp.classList.toggle('paused', hv.paused); hp.setAttribute('aria-label', hv.paused ? 'Play video' : 'Pause video'); };
+  if(RM){ hv.removeAttribute('autoplay'); hv.pause(); }
+  hp.hidden = false;
+  hp.addEventListener('click', function(){ if(hv.paused){ var p = hv.play(); if(p) p.catch(function(){}); } else hv.pause(); });
+  hv.addEventListener('play', hpSync); hv.addEventListener('pause', hpSync); hpSync();
+}
+
+/* ---------- phones: buy bar once the hero button is gone, hidden near the other buy buttons ---------- */
+var bar = $('#buybar');
+if(bar && C.checkoutUrl && 'IntersectionObserver' in window){
+  var seen = {}, spots = [$('.hero .buy'), $('#pricing .plan'), $('.final .box'), $('footer')];
+  var io2 = new IntersectionObserver(function(en){
+    en.forEach(function(x){ seen[spots.indexOf(x.target)] = x.isIntersecting; });
+    bar.hidden = Object.keys(seen).some(function(k){ return seen[k]; });
+    document.body.classList.toggle('bar-on', !bar.hidden);   // one buy button at a time on phones
+  });
+  spots.forEach(function(x){ if(x) io2.observe(x); });
+}
 
 /* ---------- homepage: the app mock plays through one hero's cycle ----------
    Static markup already shows a finished state, so with reduced motion (or no JS)
