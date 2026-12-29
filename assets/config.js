@@ -11,7 +11,7 @@ window.HEROLOOP_CONFIG = {
   brand: 'HeroLoop',
 
   /* ---- price ---------------------------------------------------------------
-     Shown everywhere as "$4.99/week" (and "about $1.43 a day" on the pricing
+     Shown everywhere as "$4.99/week" (and "about $0.71 a day" on the pricing
      card). Change it here AND on the Stripe price behind your Payment Link:
      the Stripe price is what customers are actually charged.
      For search engines, index.html also carries the price in its structured

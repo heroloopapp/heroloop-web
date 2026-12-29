@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://heroloop.org/</loc><lastmod>2026-12-22</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://heroloop.org/</loc><lastmod>2026-12-29</lastmod>
+    <video:video><video:thumbnail_loc>https://heroloop.org/assets/heroloop_promo_poster.jpg</video:thumbnail_loc><video:title>HeroLoop: Bit Heroes bot in 26 seconds</video:title><video:description>Dungeon fights on AUTO, loot, reruns, GvG, World Boss and fishing.</video:description><video:content_loc>https://heroloop.org/media/heroloop_promo_v2.mp4</video:content_loc><video:duration>26</video:duration></video:video>
+  </url>
   <url><loc>https://heroloop.org/guide.html</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://heroloop.org/bit-heroes-guides.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://heroloop.org/bit-heroes-fishing-bot.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://heroloop.org/bit-heroes-fishing-bot.html</loc><lastmod>2026-12-29</lastmod>
+    <video:video><video:thumbnail_loc>https://heroloop.org/media/fishing_poster.jpg</video:thumbnail_loc><video:title>HeroLoop fishing in Bit Heroes</video:title><video:description>Casts at 40, hooks the bite, catches at 100% and clears the result screens.</video:description><video:content_loc>https://heroloop.org/media/heroloop_tiktok_fishing.mp4</video:content_loc><video:duration>16</video:duration></video:video>
+  </url>
   <url><loc>https://heroloop.org/bit-heroes-bots-2026.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://heroloop.org/checkout.html</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://heroloop.org/terms.html</loc><lastmod>2026-11-20</lastmod></url>
@@ -19,9 +23,13 @@
   <url><loc>https://heroloop.org/bit-heroes-trials-gauntlet.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://heroloop.org/bhbot-alternative.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://heroloop.org/bit-heroes-steam-vs-kongregate.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://heroloop.org/bit-heroes-afk-farming.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://heroloop.org/bit-heroes-afk-farming.html</loc><lastmod>2026-12-29</lastmod>
+    <video:video><video:thumbnail_loc>https://heroloop.org/media/night_poster.jpg</video:thumbnail_loc><video:title>Bit Heroes AFK farming at 2:12 AM with HeroLoop</video:title><video:description>A dungeon run recorded from a phone over remote desktop.</video:description><video:content_loc>https://heroloop.org/media/heroloop_night.mp4</video:content_loc><video:duration>18</video:duration></video:video>
+  </url>
   <url><loc>https://heroloop.org/bit-heroes-multiple-heroes.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://heroloop.org/bit-heroes-auto-quest.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://heroloop.org/bit-heroes-auto-quest.html</loc><lastmod>2026-12-29</lastmod>
+    <video:video><video:thumbnail_loc>https://heroloop.org/media/loop_poster.jpg</video:thumbnail_loc><video:title>HeroLoop running a Bit Heroes quest dungeon</video:title><video:description>Fights on AUTO, takes the loot and presses Rerun.</video:description><video:content_loc>https://heroloop.org/media/heroloop_loop.mp4</video:content_loc><video:duration>16</video:duration></video:video>
+  </url>
   <url><loc>https://heroloop.org/bit-heroes-familiars-guide.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://heroloop.org/bit-heroes-beginner-tips.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://heroloop.org/bit-heroes-gold-farming.html</loc><lastmod>2026-12-22</lastmod></url>
