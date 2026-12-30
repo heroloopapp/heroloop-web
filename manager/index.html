@@ -633,12 +633,12 @@ var LINKS=[
 var hl=$('hLinks'); LINKS.forEach(function(g){ var c=document.createElement('div'); c.className='card'; c.innerHTML='<h3>'+esc(g[0])+'</h3><div class="links">'+g[1].map(function(l){ return '<a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>'; }).join('')+'</div>'; hl.appendChild(c); });
 
 var VIDS=[
-  ['Tanıtım (yatay, 26 sn)',SITE+'/media/heroloop_promo_v2.mp4','YouTube, X, Discord'],
-  ['Gece 2:12 (dikey, 18 sn)',SITE+'/media/heroloop_night.mp4','TikTok, Reels, Shorts'],
+  ['Tanıtım (yatay, 22 sn)',SITE+'/media/heroloop_promo_v2.mp4','YouTube, X, Discord'],
+  ['Gece 2:12 (dikey, 15 sn)',SITE+'/media/heroloop_night.mp4','TikTok, Reels, Shorts'],
   ['Savaş, ganimet, tekrar (dikey, 16 sn)',SITE+'/media/heroloop_loop.mp4','TikTok, Reels, Shorts'],
-  ['Balık (dikey, 16 sn)',SITE+'/media/heroloop_tiktok_fishing.mp4','TikTok, Reels, Shorts'],
-  ['Bütün aktiviteler (dikey, 18 sn)',SITE+'/media/heroloop_tiktok_activities.mp4','TikTok, Reels, Shorts'],
-  ['Kare reklam (12 sn)',SITE+'/media/heroloop_square.mp4','Instagram, Facebook, X akışı'],
+  ['Balık (dikey, 15 sn)',SITE+'/media/heroloop_tiktok_fishing.mp4','TikTok, Reels, Shorts'],
+  ['Bütün aktiviteler (dikey, 17 sn)',SITE+'/media/heroloop_tiktok_activities.mp4','TikTok, Reels, Shorts'],
+  ['Kare reklam (11 sn)',SITE+'/media/heroloop_square.mp4','Instagram, Facebook, X akışı'],
   ['Kısa reklam (yatay, 6 sn)',SITE+'/media/heroloop_6s.mp4','YouTube bumper']
 ];
 var hv=$('hVideos'); VIDS.forEach(function(v){ var c=document.createElement('div'); c.className='card'; c.innerHTML='<h3>'+esc(v[0])+'</h3><p>'+esc(v[2])+'</p><div class="row"><a class="btn ghost xs" href="'+esc(v[1])+'" target="_blank" rel="noopener">İzle / indir ↗</a></div>'; hv.appendChild(c); });
