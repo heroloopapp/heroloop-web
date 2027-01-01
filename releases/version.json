@@ -1,6 +1,6 @@
 {
-  "version": "2.1.30",
-  "notes": "Answers the guild question in expeditions. Finds the Raid icon on any town background.",
-  "exe_url": "https://heroloop.org/releases/HeroLoop-2.1.30.exe",
-  "exe_sha256": "ab3050cad89a3ad53afadc548976985c72ce8140d9dcf42a45e5b8ef14aef124"
+  "version": "2.1.35",
+  "notes": "New black and white look. Uses boosts in order, skips activities that are out of energy, and goes on after the daily fishing reward.",
+  "exe_url": "https://heroloop.org/releases/HeroLoop-2.1.35.exe",
+  "exe_sha256": "34b7a12d724f4ec6d5ad41ab9f252b289fdaca278ffadc988253770f8ba64a32"
 }
